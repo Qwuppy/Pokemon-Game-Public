@@ -3,6 +3,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import "@fontsource/roboto"; 
 import './AuthForm.css'
+import { InputLoginComponent } from './InputsFolder/InputLogin';
+import { InputPasswordComponent } from './InputsFolder/InputPassword';
 
 const loginSchema = z.object({
     login: z.string()
@@ -39,35 +41,12 @@ export const LoginForm = () => {
     const onSubmit: SubmitHandler<FormFields> = (data) => {
         console.log(data.login, data.password);
     }
-
+    
     return (
         <div className='loginForm'>
             <form className="authForm" onSubmit={handleSubmit(onSubmit)}>
-                <div className='inputBlock'>
-                    <div className='spanLine'>
-                        <p><span className='red'>*</span>Login</p>
-                    </div>
-                    <input {...register('login')} 
-                        type="login" 
-                        placeholder="Input login" 
-                    />
-                    {errors.login && (
-                        <div className='errorText'>{errors.login.message}</div>
-                    )}
-                </div>
-                <div className='inputBlock'>
-                    <div className='spanLine'>
-                        <p><span className='red'>*</span>Password</p>
-                    </div>
-                        <input {...register('password')} 
-                        type="password" 
-                        placeholder="Input password" 
-                    />
-                    {errors.password && (
-                        <div className='errorText'>{errors.password.message}</div>
-                    )}
-                </div>
-
+                <InputLoginComponent register={register} errors={errors}/>
+                <InputPasswordComponent register={register} errors={errors}/>
                 <button type="submit" className='submit'>Sign In</button>
             </form>
         </div>

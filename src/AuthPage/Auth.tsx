@@ -4,16 +4,32 @@ import './AuthStyles.css'
 import { useState } from 'react';
 import "@fontsource/roboto"; 
 
+export enum TabsType {
+    Login = 'login',
+    Registration = 'registration'
+}
+
 const Auth = () => {
+  
+    const [isRegistering, setIsRegistering] = useState({
+        form: <LoginForm />,
+        stringForm: "login"
+    });
 
-    const [isRegistering, setIsRegistering] = useState(true);
-
-    const chooseSignIn = () => {
-        setIsRegistering(true);
-    };
-
-    const chooseSignUp = () => {
-        setIsRegistering(false);
+    const chooseForm = (params: TabsType) => {
+        // не работает выбор класса
+        
+        if (params == 'login') {
+            setIsRegistering({
+                form: <LoginForm />,
+                stringForm: "login"
+            });
+        } else if (params == 'registration') {
+            setIsRegistering({
+                form: <RegistrationForm />,
+                stringForm: "registration"
+            });
+        }
     };
 
     return (
@@ -27,21 +43,21 @@ const Auth = () => {
             <div className="spacearea">
                 <div className="formarea">
                     <div className="buttons">
-                        <div className={isRegistering ? 'notActiveButton' : 'activeButton'}>
+                        <div className={(isRegistering.stringForm == 'login') ? 'notActiveButton' : 'activeButton'}>
                             <button 
                                 style={{width: "47px"}}
-                                onClick={chooseSignUp} 
+                                onClick={() => chooseForm(TabsType.Registration)} 
                                 id='buttonSignUp'>Sign up</button>
                         </div>
-                        <div className={isRegistering ? 'activeButton' : 'notActiveButton'}>
+                        <div className={(isRegistering.stringForm == 'registration') ? 'notActiveButton' : 'activeButton'}>
                             <button 
                                 style={{width: "42px"}}
-                                onClick={chooseSignIn} 
+                                onClick={() => chooseForm(TabsType.Login)}
                                 id='buttonSignIn'>Sign in</button>
                         </div>
                     </div>
                     <div className='form'>
-                        {isRegistering ? <LoginForm /> : <RegistrationForm />}
+                        {isRegistering.form}
                     </div>
                 </div>
             </div>

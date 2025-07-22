@@ -8,7 +8,7 @@ export const InputPasswordComponent = (props: {register, errors}) => {
                 <div className='spanLine'>
                     <p><span className='red'>*</span>Password</p>
                 </div>
-                <input {...props.register('confirmPassword')} 
+                <input {...props.register('password')} 
                     type="password" 
                     placeholder="Input password" 
                 />
@@ -16,7 +16,6 @@ export const InputPasswordComponent = (props: {register, errors}) => {
                     <div className='errorText'>{props.errors.password.message}</div>
                 )}
             </div>
-
         </>
     );
 }

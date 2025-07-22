@@ -1,6 +1,9 @@
 import {useForm, type SubmitHandler} from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { InputLoginComponent } from './InputsFolder/InputLogin'
+import { InputPasswordComponent } from './InputsFolder/InputPassword';
+import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
 
 const registrationSchema = z.object({
     login: z.string()
@@ -34,7 +37,7 @@ const registrationSchema = z.object({
     path: ["confirmPassword"]
 })
 
-type FormFields = z.infer<typeof registrationSchema>
+export type FormFields = z.infer<typeof registrationSchema>
 
 export const RegistrationForm = () => {
 
@@ -53,42 +56,9 @@ export const RegistrationForm = () => {
     return (
         <div className='registrationForm'>
             <form className="authForm" onSubmit={handleSubmit(onSubmit)}>
-                <div className='inputBlock'>
-                    <div className='spanLine'>
-                        <p><span className='red'>*</span>Login</p>
-                    </div>
-                    <input {...register('login')} 
-                        type="login" 
-                        placeholder="Input login" 
-                    />
-                    {errors.login && (
-                        <div className='errorText'>{errors.login.message}</div>
-                    )}
-                </div>
-                <div className='inputBlock'>
-                    <div className='spanLine'>
-                        <p><span className='red'>*</span>Password</p>
-                    </div>
-                        <input {...register('password')} 
-                        type="password" 
-                        placeholder="Input password" 
-                    />
-                    {errors.password && (
-                        <div className='errorText'>{errors.password.message}</div>
-                    )}
-                </div>
-                <div className='inputBlock'>
-                    <div className='spanLine'>
-                        <p><span className='red'>*</span>Password confirmation</p>
-                    </div>
-                        <input {...register('confirmPassword')} 
-                        type="confirmPassword" 
-                        placeholder="Input password again" 
-                    />
-                    {errors.confirmPassword && (
-                        <div className='errorText'>{errors.confirmPassword.message}</div>
-                    )}
-                </div>
+                <InputLoginComponent register={register} errors={errors}/>
+                <InputPasswordComponent register={register} errors={errors}/>
+                <InputConfirmPasswordComponent register={register} errors={errors}/>
                 <button type="submit" className='submit'>Sign in</button>
             </form>
         </div>

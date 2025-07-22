@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { InputLoginComponent } from './InputsFolder/InputLogin'
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
+import { useNavigate } from 'react-router-dom';
 
 const registrationSchema = z.object({
     login: z.string()
@@ -41,6 +42,8 @@ export type FormFields = z.infer<typeof registrationSchema>
 
 export const RegistrationForm = () => {
 
+    const navigate = useNavigate();
+
     const { 
         register, 
         handleSubmit, 
@@ -51,6 +54,7 @@ export const RegistrationForm = () => {
 
     const onSubmit: SubmitHandler<FormFields> = (data) => {
         console.log(data.login, data.password);
+        navigate('/GamePage', {replace:false});
     }
 
     return (

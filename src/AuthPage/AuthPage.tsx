@@ -3,13 +3,14 @@ import { RegistrationForm } from './AuthForm/RegistrationForm';
 import './AuthStyles.css'
 import { useState } from 'react';
 import "@fontsource/roboto"; 
+import { Link } from 'react-router-dom';
 
 export enum TabsType {
     Login = 'login',
     Registration = 'registration'
 }
 
-const Auth = () => {
+const AuthPage = () => {
   
     const [isRegistering, setIsRegistering] = useState({
         form: <LoginForm />,
@@ -17,7 +18,6 @@ const Auth = () => {
     });
 
     const chooseForm = (params: TabsType) => {
-        // не работает выбор класса
         
         if (params == 'login') {
             setIsRegistering({
@@ -47,13 +47,17 @@ const Auth = () => {
                             <button 
                                 style={{width: "47px"}}
                                 onClick={() => chooseForm(TabsType.Registration)} 
-                                id='buttonSignUp'>Sign up</button>
+                                id='buttonSignUp'>
+                                    Sign up
+                            </button>
                         </div>
                         <div className={(isRegistering.stringForm == 'registration') ? 'notActiveButton' : 'activeButton'}>
                             <button 
                                 style={{width: "42px"}}
                                 onClick={() => chooseForm(TabsType.Login)}
-                                id='buttonSignIn'>Sign in</button>
+                                id='buttonSignIn'>
+                                    Sign in
+                            </button>
                         </div>
                     </div>
                     <div className='form'>
@@ -66,4 +70,4 @@ const Auth = () => {
 
 }
 
-export default Auth
+export default AuthPage

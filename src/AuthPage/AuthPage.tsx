@@ -3,7 +3,6 @@ import { RegistrationForm } from './AuthForm/RegistrationForm';
 import './AuthStyles.css'
 import { useState } from 'react';
 import "@fontsource/roboto"; 
-import { Link } from 'react-router-dom';
 
 export enum TabsType {
     Login = 'login',

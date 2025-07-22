@@ -5,6 +5,7 @@ import "@fontsource/roboto";
 import './AuthForm.css'
 import { InputLoginComponent } from './InputsFolder/InputLogin';
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
+import { replace, useNavigate } from 'react-router-dom';
 
 const loginSchema = z.object({
     login: z.string()
@@ -30,6 +31,8 @@ type FormFields = z.infer<typeof loginSchema>
 
 export const LoginForm = () => {
 
+    const navigate = useNavigate();
+
     const { 
         register, 
         handleSubmit, 
@@ -40,6 +43,7 @@ export const LoginForm = () => {
 
     const onSubmit: SubmitHandler<FormFields> = (data) => {
         console.log(data.login, data.password);
+        navigate('/GamePage', {replace:false});
     }
     
     return (

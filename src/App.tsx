@@ -1,10 +1,18 @@
-import Auth from "./AuthPage/Auth";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AuthPage from "./AuthPage/AuthPage";
+import GamePage from "./GamePage/GamePage";
 
 function App() {
     return (
-        <>
-            <Auth />
-        </>
+        <BrowserRouter>
+            <Routes>
+                <Route path="*" element={<AuthPage/>}/>
+                <Route path="GamePage" element={<GamePage/>}/>
+            </Routes>
+        </BrowserRouter>
+        // <>
+        //     <AuthPage />
+        // </>
     )
 }
 

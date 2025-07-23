@@ -7,7 +7,11 @@ function App() {
         <BrowserRouter>
             <Routes>
                 <Route path="*" element={<AuthPage/>}/>
-                <Route path="GamePage" element={<GamePage/>}/>
+                <Route path="GamePage" element={
+
+                    <GamePage />
+
+                }/>
             </Routes>
         </BrowserRouter>
         // <>

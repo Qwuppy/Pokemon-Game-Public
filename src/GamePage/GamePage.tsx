@@ -1,3 +1,5 @@
+import { Provider } from "react-redux";
+import { store } from "./GamePageHeader/Counter/store";
 import GamePageInventoryComponent from "./GamePageContent/GamePageInventory/Inventory";
 import GamePageOpenAndCloseContComponent from "./GamePageContent/GamePageOpenAndCloseCont/GamePageOpenAndCloseCont";
 import GamePageShopComponent from "./GamePageContent/GamePageShop/GamePageShop";
@@ -13,7 +15,9 @@ const GamePage = () => {
     return (
         <> 
             <div className="border GamePageBorder">
-                <GamePageHeaderComponent />
+                <Provider store={store}>
+                    <GamePageHeaderComponent />
+                </Provider>
                 <div className="container content">
                     <GamePageInventoryComponent />
                     <GamePageOpenAndCloseContComponent />

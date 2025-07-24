@@ -1,6 +1,22 @@
+import type { RootState } from "./Counter/store"
+import { useDispatch } from "react-redux"
+import { useSelector } from "react-redux"
+import { decrement, increment, autoIncrement } from "./Counter/counterSlice"
+import { useEffect } from "react"
 
 
 const GamePageHeaderComponent = () => {
+
+    const count = useSelector((state: RootState) => state.counter.value)
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        const balanceCount = setInterval(() => {
+            dispatch(autoIncrement());
+        }, 2000);
+        return () => clearInterval(balanceCount);
+    }, [dispatch]);
+
     return (
         <>
             <div className="container header">
@@ -9,15 +25,13 @@ const GamePageHeaderComponent = () => {
                     <img src="src\img\9504de00287d6021fec5e6dc795f00865f2c1006.png" id='auth-window-header-img-2' />
                 </div>
                 <div className="balance">
-                    <button>+ Any</button>
-                    <button>- Any</button>
-                    <button>Start AutoCounter</button>
-                    <button>Stop AutoCounter</button>
+                    <button onClick={() => dispatch(increment())}>+ 200</button>
+                    <button onClick={() => dispatch(decrement())}>- 200</button>
                     <div className="img">
                         <img src="src\img\a4d8050ffc856054173b9be93a4b1335564f53c1.png" alt="" />
                     </div>
                     <div className="count">
-                        <p className="yellow-text-with-blue-border">AutoCounter</p>
+                        <p className="yellow-text-with-blue-border">{count} (100 per 2s)</p>
                     </div>
                 </div>
             </div>

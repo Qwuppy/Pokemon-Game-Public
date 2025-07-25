@@ -3,6 +3,8 @@ import { RegistrationForm } from './AuthForm/RegistrationForm';
 import './AuthStyles.css'
 import { useState } from 'react';
 import "@fontsource/roboto"; 
+import { Provider } from 'react-redux';
+import { store } from '../redux/store';
 
 export enum TabsType {
     Login = 'login',
@@ -12,7 +14,7 @@ export enum TabsType {
 const AuthPage = () => {
   
     const [isRegistering, setIsRegistering] = useState({
-        form: <LoginForm />,
+        form: <Provider store={store}><LoginForm /></Provider>,
         stringForm: "login"
     });
 
@@ -20,12 +22,12 @@ const AuthPage = () => {
         
         if (params == 'login') {
             setIsRegistering({
-                form: <LoginForm />,
+                form: <Provider store={store}><LoginForm /></Provider>,
                 stringForm: "login"
             });
         } else if (params == 'registration') {
             setIsRegistering({
-                form: <RegistrationForm />,
+                form: <Provider store={store}><RegistrationForm /></Provider>,
                 stringForm: "registration"
             });
         }

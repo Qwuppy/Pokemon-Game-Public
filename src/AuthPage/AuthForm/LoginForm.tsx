@@ -5,7 +5,9 @@ import "@fontsource/roboto";
 import './AuthForm.css'
 import { InputLoginComponent } from './InputsFolder/InputLogin';
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
-import { replace, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useLoginMutation } from '../../redux/authApi';
+import { useEffect } from 'react';
 
 const loginSchema = z.object({
     login: z.string()
@@ -31,7 +33,12 @@ type FormFields = z.infer<typeof loginSchema>
 
 export const LoginForm = () => {
 
+    const [loginUser, {data: loginData, isSuccess, isError, error}] = useLoginMutation();
     const navigate = useNavigate();
+
+    const handleLogin = async (login: any, password: any) => {
+        loginUser({ login, password });
+    }
 
     const { 
         register, 
@@ -41,11 +48,17 @@ export const LoginForm = () => {
         resolver: zodResolver(loginSchema)
     });
 
-    const onSubmit: SubmitHandler<FormFields> = (data) => {
-        console.log(data.login, data.password);
-        navigate('/GamePage', {replace:false});
-    }
-    
+    const onSubmit: SubmitHandler<FormFields> = (data) => { handleLogin(data.login, data.password); }
+        // console.log(data.login, data.password);
+        // navigate('/GamePage', {replace:false});
+
+    useEffect(() => {
+        if (isSuccess) {
+            console.log('succes');
+            navigate('/GamePage', {replace:false});
+        }
+    }, [isSuccess]);
+
     return (
         <div className='loginForm'>
             <form className="authForm" onSubmit={handleSubmit(onSubmit)}>

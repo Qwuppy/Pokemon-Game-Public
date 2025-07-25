@@ -1,7 +1,7 @@
-import type { RootState } from "./Counter/store"
+import type { RootState } from "../../redux/store"
 import { useDispatch } from "react-redux"
 import { useSelector } from "react-redux"
-import { decrement, increment, autoIncrement } from "./Counter/counterSlice"
+import { decrement, increment, autoIncrement } from "../../redux/counterSlice"
 import { useEffect } from "react"
 
 

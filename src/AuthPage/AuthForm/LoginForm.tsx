@@ -8,6 +8,8 @@ import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { useNavigate } from 'react-router-dom';
 import { useLoginMutation } from '../../redux/authApi';
 import { useEffect } from 'react';
+import { useAppDispatch } from '../../redux/hooks';
+import { setUser } from '../../redux/authSlice';
 
 const loginSchema = z.object({
     login: z.string()
@@ -36,6 +38,8 @@ export const LoginForm = () => {
     const [loginUser, {data: loginData, isSuccess, isError, error}] = useLoginMutation();
     const navigate = useNavigate();
 
+    const dispatch = useAppDispatch();
+
     const handleLogin = async (login: any, password: any) => {
         loginUser({ login, password });
     }
@@ -53,9 +57,17 @@ export const LoginForm = () => {
         // navigate('/GamePage', {replace:false});
 
     useEffect(() => {
+        // console.log(loginData.result);
         if (isSuccess) {
             console.log('succes');
+            dispatch(setUser({
+                name: loginData.result.name,
+                token: loginData.token
+            }))
             navigate('/GamePage', {replace:false});
+        }
+        if (!isSuccess) {
+            console.log(loginData.result);
         }
     }, [isSuccess]);
 

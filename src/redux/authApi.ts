@@ -21,6 +21,9 @@ export const authApi = createApi({
                 };
             },
         }),
+        // register: builder.mutation({
+        //     query
+        // })
     }),
 });
 

@@ -12,10 +12,19 @@ export const authApi = createApi({
         baseUrl: "https://cafe-admin-api-production.up.railway.app/auth"
     }),
     endpoints: (builder) => ({
-        login: builder.mutation({
+        loginUser: builder.mutation({
             query: (body: {login: string; password: string}) => {
                 return {
                     url: '/sign-in',
+                    method: 'post',
+                    body,
+                };
+            },
+        }),
+        registerUser: builder.mutation({
+            query: (body: {login: string; password: string}) => {
+                return {
+                    url: '/sign-up',
                     method: 'post',
                     body,
                 };
@@ -28,4 +37,4 @@ export const authApi = createApi({
 });
 
 
-export const { useLoginMutation } = authApi;
+export const { useLoginUserMutation, useRegisterUserMutation } = authApi;

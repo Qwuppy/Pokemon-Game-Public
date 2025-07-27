@@ -12,6 +12,10 @@ import "@fontsource/inter";
 
 const GamePage = () => {
 
+    // const {name} = useAppSelector(selectAuth)
+
+    // const navigate = useNavigate();
+
     return (
         <> 
             <div className="border GamePageBorder">

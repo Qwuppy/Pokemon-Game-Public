@@ -6,7 +6,7 @@ import './AuthForm.css'
 import { InputLoginComponent } from './InputsFolder/InputLogin';
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { useNavigate } from 'react-router-dom';
-import { useLoginMutation } from '../../redux/authApi';
+import { useLoginUserMutation } from '../../redux/authApi';
 import { useEffect } from 'react';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
@@ -35,7 +35,16 @@ type FormFields = z.infer<typeof loginSchema>
 
 export const LoginForm = () => {
 
-    const [loginUser, {data: loginData, isSuccess, isError, error}] = useLoginMutation();
+    const [
+        loginUser, 
+        {
+            data: loginData, 
+            isSuccess: isLoginSucces, 
+            isError: isLoginError, 
+            error: loginError,
+        },
+    ] = useLoginUserMutation();
+    
     const navigate = useNavigate();
 
     const dispatch = useAppDispatch();
@@ -52,13 +61,12 @@ export const LoginForm = () => {
         resolver: zodResolver(loginSchema)
     });
 
-    const onSubmit: SubmitHandler<FormFields> = (data) => { handleLogin(data.login, data.password); }
-        // console.log(data.login, data.password);
-        // navigate('/GamePage', {replace:false});
+    const onSubmit: SubmitHandler<FormFields> = (data) => { 
+        handleLogin(data.login, data.password); 
+    }
 
     useEffect(() => {
-        // console.log(loginData.result);
-        if (isSuccess) {
+        if (isLoginSucces) {
             console.log('succes');
             dispatch(setUser({
                 name: loginData.result.name,
@@ -66,10 +74,10 @@ export const LoginForm = () => {
             }))
             navigate('/GamePage', {replace:false});
         }
-        if (!isSuccess) {
-            console.log(loginData.result);
+        if (isLoginError) {
+            console.log(loginError);
         }
-    }, [isSuccess]);
+    }, [isLoginSucces]);
 
     return (
         <div className='loginForm'>

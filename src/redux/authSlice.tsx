@@ -1,16 +1,15 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import { RootState } from "../app/store";
+import type { RootState } from './store';
 
 export interface AuthState {
-    name: string | null,
-    token: string | null,
-    
+    name: string | null;
+    token: string | null; 
 }
 
 const initialState: AuthState = {
     name: null,
-    token: null
-}
+    token: null,
+};
 
 export const authSlice = createSlice({
     name: 'auth',
@@ -36,4 +35,4 @@ export const selectAuth = (state: RootState) => state.auth;
 
 export const { setUser } = authSlice.actions;
 
-export default authSlice.reducer
+export default authSlice.reducer; 

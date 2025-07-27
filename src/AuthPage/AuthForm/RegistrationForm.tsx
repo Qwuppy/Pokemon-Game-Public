@@ -5,6 +5,10 @@ import { InputLoginComponent } from './InputsFolder/InputLogin'
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
 import { useNavigate } from 'react-router-dom';
+import { useRegisterUserMutation } from '../../redux/authApi';
+import { useEffect } from 'react';
+import { useAppDispatch } from '../../redux/hooks';
+import { setUser } from '../../redux/authSlice';
 
 const registrationSchema = z.object({
     login: z.string()
@@ -42,7 +46,23 @@ export type FormFields = z.infer<typeof registrationSchema>
 
 export const RegistrationForm = () => {
 
+    const [
+        registerUser, 
+        {
+            data: registerData, 
+            isSuccess: isRegisterSucces, 
+            isError: isRegisterError, 
+            error: registerError,
+        }
+    ] = useRegisterUserMutation();
+
     const navigate = useNavigate();
+
+    const dispatch = useAppDispatch();
+
+    const handleRegister = async (login: any, password: any) => {
+        registerUser({login, password});
+    }
 
     const { 
         register, 
@@ -52,10 +72,24 @@ export const RegistrationForm = () => {
         resolver: zodResolver(registrationSchema)
     });
 
-    const onSubmit: SubmitHandler<FormFields> = (data) => {
-        console.log(data.login, data.password);
-        navigate('/GamePage', {replace:false});
-    }
+    const onSubmit: SubmitHandler<FormFields> = (data) => { handleRegister(data.login, data.password); }
+        // console.log(data.login, data.password);
+        // navigate('/GamePage', {replace:false});
+
+    useEffect(() => {
+        // console.log(loginData.result);
+        if (isRegisterSucces) {
+            console.log('succes');
+            dispatch(setUser({
+                name: registerData.result.name,
+                token: registerData.token
+            }))
+            navigate('/GamePage', {replace:false});
+        }
+        if (isRegisterError) {
+            console.log(registerError);
+        }
+    }, [isRegisterSucces]);
 
     return (
         <div className='registrationForm'>

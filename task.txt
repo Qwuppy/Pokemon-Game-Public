@@ -1,0 +1,6 @@
+rtk query - обёртка над фетчем
+
+https://redux-toolkit.js.org/rtk-query/usage/customizing-queries#automatic-re-authorization-by-extending-fetchbasequery
+пример авторизации 
+
+нужен ресёрч кастомного baseQuery 

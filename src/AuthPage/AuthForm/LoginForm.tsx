@@ -5,7 +5,11 @@ import "@fontsource/roboto";
 import './AuthForm.css'
 import { InputLoginComponent } from './InputsFolder/InputLogin';
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
-import { replace, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useLoginUserMutation } from '../../redux/authApi';
+import { useEffect } from 'react';
+import { useAppDispatch } from '../../redux/hooks';
+import { setUser } from '../../redux/authSlice';
 
 const loginSchema = z.object({
     login: z.string()
@@ -31,7 +35,28 @@ type FormFields = z.infer<typeof loginSchema>
 
 export const LoginForm = () => {
 
+    const [
+        loginUser, 
+        {
+            data: loginData, 
+            isSuccess: isLoginSucces, 
+            isError: isLoginError, 
+            error: loginError,
+        },
+    ] = useLoginUserMutation();
+    
     const navigate = useNavigate();
+
+    const dispatch = useAppDispatch();
+
+    const handleLogin = async (userName: any, password: any) => {
+        loginUser({ 
+            companyName: `${userName}Company`,
+            userName, 
+            email: `${userName}@gmail.com`,
+            password
+        });
+    }
 
     const { 
         register, 
@@ -41,11 +66,23 @@ export const LoginForm = () => {
         resolver: zodResolver(loginSchema)
     });
 
-    const onSubmit: SubmitHandler<FormFields> = (data) => {
-        console.log(data.login, data.password);
-        navigate('/GamePage', {replace:false});
+    const onSubmit: SubmitHandler<FormFields> = (data) => { 
+        handleLogin(data.login, data.password); 
     }
-    
+
+    useEffect(() => {
+        if (isLoginSucces) {
+            dispatch(setUser({
+                // name: loginData.result.name,
+                token: loginData.token
+            }))
+            navigate('/GamePage', {replace:false});
+        }
+        if (isLoginError) {
+            console.log(loginError);
+        }
+    }, [isLoginSucces]);
+
     return (
         <div className='loginForm'>
             <form className="authForm" onSubmit={handleSubmit(onSubmit)}>

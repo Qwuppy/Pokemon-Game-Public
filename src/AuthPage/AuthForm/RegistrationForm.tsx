@@ -4,7 +4,11 @@ import { z } from 'zod'
 import { InputLoginComponent } from './InputsFolder/InputLogin'
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
-import { useNavigate } from 'react-router-dom';
+import { data, useNavigate } from 'react-router-dom';
+import { useRegisterUserMutation } from '../../redux/authApi';
+import { useEffect } from 'react';
+import { useAppDispatch } from '../../redux/hooks';
+import { setUser } from '../../redux/authSlice';
 
 const registrationSchema = z.object({
     login: z.string()
@@ -42,7 +46,28 @@ export type FormFields = z.infer<typeof registrationSchema>
 
 export const RegistrationForm = () => {
 
+    const [
+        registerUser, 
+        {
+            data: registerData, 
+            isSuccess: isRegisterSucces, 
+            isError: isRegisterError, 
+            error: registerError,
+        }
+    ] = useRegisterUserMutation();
+
     const navigate = useNavigate();
+
+    const dispatch = useAppDispatch();
+
+    const handleRegister = async (userName: any, password: any) => {
+        registerUser({
+            companyName: `${userName}Company`,
+            userName, 
+            email: `${userName}@gmail.com`,
+            password
+        });
+    }
 
     const { 
         register, 
@@ -52,10 +77,25 @@ export const RegistrationForm = () => {
         resolver: zodResolver(registrationSchema)
     });
 
-    const onSubmit: SubmitHandler<FormFields> = (data) => {
-        console.log(data.login, data.password);
-        navigate('/GamePage', {replace:false});
+    const onSubmit: SubmitHandler<FormFields> = (data) => { 
+        handleRegister(data.login, data.password); 
     }
+        // console.log(data.login, data.password);
+        // navigate('/GamePage', {replace:false});
+
+    useEffect(() => {
+        // console.log(loginData.result);
+        if (isRegisterSucces) {
+            dispatch(setUser({
+                // name: registerData.result.name,
+                token: registerData
+            }))
+            navigate('/GamePage', {replace:false});
+        }
+        if (isRegisterError) {
+            console.log(registerError);
+        }
+    }, [isRegisterSucces]);
 
     return (
         <div className='registrationForm'>

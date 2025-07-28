@@ -13,7 +13,12 @@ export const authApi = createApi({
     }),
     endpoints: (builder) => ({
         loginUser: builder.mutation({
-            query: (body: {login: string; password: string}) => {
+            query: (body: {
+                companyName: string;
+                userName: string;
+                email: string;
+                password: string;
+            }) => {
                 return {
                     url: '/sign-in',
                     method: 'post',
@@ -22,7 +27,12 @@ export const authApi = createApi({
             },
         }),
         registerUser: builder.mutation({
-            query: (body: {login: string; password: string}) => {
+            query: (body: {
+                companyName: string;
+                userName: string;
+                email: string;
+                password: string;
+            }) => {
                 return {
                     url: '/sign-up',
                     method: 'post',

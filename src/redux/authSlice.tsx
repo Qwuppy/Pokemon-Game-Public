@@ -18,14 +18,15 @@ export const authSlice = createSlice({
         setUser: (
             state, 
             action: PayloadAction<{
-                name: string; token: string
+                // name: string; 
+                token: string
             }>
         ) => {
             localStorage.setItem("user", JSON.stringify({
-                name: action.payload.name,
+                // name: action.payload.name,
                 token: action.payload.token
             }));
-            state.name = action.payload.name;
+            // state.name = action.payload.name;
             state.token = action.payload.token;
         }
     }

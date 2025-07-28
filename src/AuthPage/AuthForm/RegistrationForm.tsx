@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { InputLoginComponent } from './InputsFolder/InputLogin'
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
-import { useNavigate } from 'react-router-dom';
+import { data, useNavigate } from 'react-router-dom';
 import { useRegisterUserMutation } from '../../redux/authApi';
 import { useEffect } from 'react';
 import { useAppDispatch } from '../../redux/hooks';
@@ -60,8 +60,13 @@ export const RegistrationForm = () => {
 
     const dispatch = useAppDispatch();
 
-    const handleRegister = async (login: any, password: any) => {
-        registerUser({login, password});
+    const handleRegister = async (userName: any, password: any) => {
+        registerUser({
+            companyName: `${userName}Company`,
+            userName, 
+            email: `${userName}@gmail.com`,
+            password
+        });
     }
 
     const { 
@@ -72,17 +77,18 @@ export const RegistrationForm = () => {
         resolver: zodResolver(registrationSchema)
     });
 
-    const onSubmit: SubmitHandler<FormFields> = (data) => { handleRegister(data.login, data.password); }
+    const onSubmit: SubmitHandler<FormFields> = (data) => { 
+        handleRegister(data.login, data.password); 
+    }
         // console.log(data.login, data.password);
         // navigate('/GamePage', {replace:false});
 
     useEffect(() => {
         // console.log(loginData.result);
         if (isRegisterSucces) {
-            console.log('succes');
             dispatch(setUser({
-                name: registerData.result.name,
-                token: registerData.token
+                // name: registerData.result.name,
+                token: registerData
             }))
             navigate('/GamePage', {replace:false});
         }

@@ -49,8 +49,13 @@ export const LoginForm = () => {
 
     const dispatch = useAppDispatch();
 
-    const handleLogin = async (login: any, password: any) => {
-        loginUser({ login, password });
+    const handleLogin = async (userName: any, password: any) => {
+        loginUser({ 
+            companyName: `${userName}Company`,
+            userName, 
+            email: `${userName}@gmail.com`,
+            password
+        });
     }
 
     const { 
@@ -67,9 +72,8 @@ export const LoginForm = () => {
 
     useEffect(() => {
         if (isLoginSucces) {
-            console.log('succes');
             dispatch(setUser({
-                name: loginData.result.name,
+                // name: loginData.result.name,
                 token: loginData.token
             }))
             navigate('/GamePage', {replace:false});

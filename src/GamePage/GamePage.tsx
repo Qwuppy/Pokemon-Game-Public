@@ -6,15 +6,19 @@ import GamePageShopComponent from "./GamePageContent/GamePageShop/GamePageShop";
 import GamePageHeaderComponent from "./GamePageHeader/GamePageHeader";
 import "./GamePageStyles.css"
 import "@fontsource/inter";
+import { useAppSelector } from "../redux/hooks";
+import { selectAuth } from "../redux/authSlice";
 
 
 
 
 const GamePage = () => {
 
-    // const {name} = useAppSelector(selectAuth)
+    const {name} = useAppSelector(selectAuth);
 
-    // const navigate = useNavigate();
+    console.log(name);
+
+    console.log(localStorage.getItem(name || ""));
 
     return (
         <> 

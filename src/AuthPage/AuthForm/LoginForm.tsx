@@ -33,6 +33,21 @@ const loginSchema = z.object({
 
 type FormFields = z.infer<typeof loginSchema>
 
+const isLoginIncludesInLocalStorage = (args: {userName: string, response: object}) => {
+    try {
+        const user = JSON.parse(localStorage.getItem(args.userName) || '');
+        return user;
+    } catch (error) {
+        localStorage.setItem(args.userName, JSON.stringify({
+            token: args.response,
+            pokemons: [123]
+        }))
+
+        const user = JSON.parse(localStorage.getItem(args.userName) || '');
+        return user;
+    }
+}
+
 export const LoginForm = () => {
 
     const [
@@ -50,12 +65,38 @@ export const LoginForm = () => {
     const dispatch = useAppDispatch();
 
     const handleLogin = async (userName: any, password: any) => {
-        loginUser({ 
+
+        const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
             email: `${userName}@gmail.com`,
             password
-        });
+        }).unwrap();
+        if (isLoginError) {
+            alert(loginError)
+        } else {
+            dispatch(setUser({
+                name: userName,
+                token: response
+            }))
+
+            const user = isLoginIncludesInLocalStorage({userName, response})
+
+            if (("pokemons" in user) === true) {
+                localStorage.setItem(userName, JSON.stringify({
+                    token: response,
+                    pokemons: user.pokemons
+                }))
+            } else {
+                localStorage.setItem(userName, JSON.stringify({
+                    token: response,
+                    pokemons: [123]
+                }))
+            }
+
+            
+            navigate('/GamePage', {replace:false});
+        }
     }
 
     const { 
@@ -69,19 +110,6 @@ export const LoginForm = () => {
     const onSubmit: SubmitHandler<FormFields> = (data) => { 
         handleLogin(data.login, data.password); 
     }
-
-    useEffect(() => {
-        if (isLoginSucces) {
-            dispatch(setUser({
-                // name: loginData.result.name,
-                token: loginData.token
-            }))
-            navigate('/GamePage', {replace:false});
-        }
-        if (isLoginError) {
-            console.log(loginError);
-        }
-    }, [isLoginSucces]);
 
     return (
         <div className='loginForm'>

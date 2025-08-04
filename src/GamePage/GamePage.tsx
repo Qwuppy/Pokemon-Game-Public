@@ -8,15 +8,27 @@ import "./GamePageStyles.css"
 import "@fontsource/inter";
 import { useAppSelector } from "../redux/hooks";
 import { selectAuth } from "../redux/authSlice";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 
 
 const GamePage = () => {
 
+    const navigate = useNavigate();
+
     const {name} = useAppSelector(selectAuth);
 
+    useEffect(() => {
+        if (name === null) {
+            navigate('/*');
+        }
+    }, []); 
+
     console.log(name);
+
+    
 
     console.log(localStorage.getItem(name || ""));
 

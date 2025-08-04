@@ -7,12 +7,12 @@ import { setUser } from "./redux/authSlice";
 
 function App() {
 
-    const dispatch = useAppDispatch();
-    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    // const dispatch = useAppDispatch();
+    // const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-    useEffect(() => {
-        dispatch(setUser(user));
-    }, []); 
+    // useEffect(() => {
+    //     dispatch(setUser(user));
+    // }, []); 
 
 
 // 1 05

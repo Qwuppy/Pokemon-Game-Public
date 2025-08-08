@@ -4,9 +4,8 @@ import { z } from 'zod'
 import { InputLoginComponent } from './InputsFolder/InputLogin'
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
-import { data, replace, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useRegisterUserMutation } from '../../redux/authApi';
-import { useEffect } from 'react';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
 

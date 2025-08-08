@@ -10,11 +10,47 @@ import { useAppSelector } from "../redux/hooks";
 import { selectAuth } from "../redux/authSlice";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useGetPokemonQuery } from "../redux/pokemonApi";
 
 
+const createPokemonsArray = () => {
 
+}
+
+const addPokemonToStorage = (element) => {
+    const getPokemon = useGetPokemonQuery(`${element.id}`);
+    return {
+        name: getPokemon.data.forms[0].name,
+        id: element.id,
+        img: getPokemon.data.forms[0].url,
+        // perSecond: null
+    }
+}
+
+const isPokemonDataIncludesInLocalStorage = (data: any, userName) => {
+    const initialArray = data.pokemons;
+    const finalArray = [];
+    for (let index = 0; index < initialArray.length; index++) {
+        if (initialArray.name == null || initialArray.img == null) {
+
+            const pokemon = addPokemonToStorage(initialArray[index]);
+            finalArray.push(pokemon);
+
+        }
+    }
+    localStorage.setItem(userName, JSON.stringify({
+        token: data.token,
+        pokemons: finalArray
+    }))
+}
 
 const GamePage = () => {
+
+    // const pokemonData = pokemonArray();   
+
+    // const pokemonData = pokemonArray();
+    // console.log(pokemonData);
+    // working
 
     const navigate = useNavigate();
 
@@ -26,11 +62,13 @@ const GamePage = () => {
         }
     }, []); 
 
-    console.log(name);
+    isPokemonDataIncludesInLocalStorage(
+        JSON.parse(localStorage.getItem(name || '') || ''),
+        name
+    )
+    console.log(localStorage.getItem(name || '') || '')
 
-    
-
-    console.log(localStorage.getItem(name || ""));
+    // console.log(localStorage.getItem(name || ""));
 
     return (
         <> 

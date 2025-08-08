@@ -7,9 +7,10 @@ import { InputLoginComponent } from './InputsFolder/InputLogin';
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { useNavigate } from 'react-router-dom';
 import { useLoginUserMutation } from '../../redux/authApi';
-import { useEffect } from 'react';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
+import { getRandomNumber } from '../../redux/pokemonApi';
+
 
 const loginSchema = z.object({
     login: z.string()
@@ -36,12 +37,23 @@ type FormFields = z.infer<typeof loginSchema>
 const isLoginIncludesInLocalStorage = (args: {userName: string, response: object}) => {
     try {
         const user = JSON.parse(localStorage.getItem(args.userName) || '');
+        
         return user;
     } catch (error) {
+
+
         localStorage.setItem(args.userName, JSON.stringify({
             token: args.response,
-            pokemons: [123]
+            pokemons: [
+                {
+                    name: null,
+                    id: getRandomNumber(),
+                    img: null,
+                    // perSecond: null
+                }
+            ]
         }))
+        
 
         const user = JSON.parse(localStorage.getItem(args.userName) || '');
         return user;
@@ -49,7 +61,6 @@ const isLoginIncludesInLocalStorage = (args: {userName: string, response: object
 }
 
 export const LoginForm = () => {
-
     const [
         loginUser, 
         {
@@ -65,7 +76,7 @@ export const LoginForm = () => {
     const dispatch = useAppDispatch();
 
     const handleLogin = async (userName: any, password: any) => {
-
+        
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
@@ -90,15 +101,20 @@ export const LoginForm = () => {
             } else {
                 localStorage.setItem(userName, JSON.stringify({
                     token: response,
-                    pokemons: [123]
+                    pokemons: [
+                        {
+                            name: null,
+                            id: getRandomNumber(),
+                            img: null,
+                            // perSecond: null
+                        }
+                    ]
                 }))
-            }
-
+            }    
             
             navigate('/GamePage', {replace:false});
         }
     }
-
     const { 
         register, 
         handleSubmit, 
@@ -106,8 +122,9 @@ export const LoginForm = () => {
     } = useForm<FormFields>({
         resolver: zodResolver(loginSchema)
     });
-
+    
     const onSubmit: SubmitHandler<FormFields> = (data) => { 
+
         handleLogin(data.login, data.password); 
     }
 

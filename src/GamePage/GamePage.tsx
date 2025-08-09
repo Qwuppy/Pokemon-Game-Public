@@ -19,39 +19,52 @@ const createPokemonsArray = () => {
 
 const addPokemonToStorage = (element) => {
     const getPokemon = useGetPokemonQuery(`${element.id}`);
-    return {
-        name: getPokemon.data.forms[0].name,
-        id: element.id,
-        img: getPokemon.data.forms[0].url,
-        // perSecond: null
+
+    if (getPokemon.isSuccess) {
+        return {
+            name: getPokemon.data.forms[0].name,
+            id: element.id,
+            img: getPokemon.data.forms[0].url,
+            // perSecond: null
+        }
     }
+    // добавить проверку возвращаемых значений
+    
 }
 
 const isPokemonDataIncludesInLocalStorage = (data: any, userName) => {
     const initialArray = data.pokemons;
     const finalArray = [];
     for (let index = 0; index < initialArray.length; index++) {
-        if (initialArray.name == null || initialArray.img == null) {
+        if (initialArray[index].name == null || initialArray[index].img == null) {
 
             const pokemon = addPokemonToStorage(initialArray[index]);
             finalArray.push(pokemon);
 
+
+        } else {
+            finalArray.push(initialArray[index]);
+        }
+        
+        if (finalArray[index] !== undefined) {
+            if (userName !== undefined) {
+                if (data.token !== undefined) {
+                    localStorage.setItem(userName, JSON.stringify({
+                        token: data.token,
+                        pokemons: finalArray
+                    }))
+                }
+            }
         }
     }
-    localStorage.setItem(userName, JSON.stringify({
-        token: data.token,
-        pokemons: finalArray
-    }))
+
+    // localStorage.setItem(userName, JSON.stringify({
+    //     token: data.token,
+    //     pokemons: finalArray
+    // }))
 }
 
 const GamePage = () => {
-
-    // const pokemonData = pokemonArray();   
-
-    // const pokemonData = pokemonArray();
-    // console.log(pokemonData);
-    // working
-
     const navigate = useNavigate();
 
     const {name} = useAppSelector(selectAuth);
@@ -68,7 +81,6 @@ const GamePage = () => {
     )
     console.log(localStorage.getItem(name || '') || '')
 
-    // console.log(localStorage.getItem(name || ""));
 
     return (
         <> 

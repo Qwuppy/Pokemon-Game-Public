@@ -76,7 +76,6 @@ export const LoginForm = () => {
     const dispatch = useAppDispatch();
 
     const handleLogin = async (userName: any, password: any) => {
-        
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
@@ -94,6 +93,19 @@ export const LoginForm = () => {
             const user = isLoginIncludesInLocalStorage({userName, response})
 
             if (("pokemons" in user) === true) {
+                if (user.pokemons[0] === null) {
+                    localStorage.setItem(userName, JSON.stringify({
+                        token: response,
+                        pokemons: [
+                            {
+                                name: 'null',
+                                id: getRandomNumber(),
+                                img: null,
+                                // perSecond: null
+                            }
+                        ]
+                    }))
+                }
                 localStorage.setItem(userName, JSON.stringify({
                     token: response,
                     pokemons: user.pokemons
@@ -111,7 +123,6 @@ export const LoginForm = () => {
                     ]
                 }))
             }    
-            
             navigate('/GamePage', {replace:false});
         }
     }

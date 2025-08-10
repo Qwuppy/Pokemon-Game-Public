@@ -12,56 +12,46 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGetPokemonQuery } from "../redux/pokemonApi";
 
-
-const createPokemonsArray = () => {
-
-}
-
-const addPokemonToStorage = (element) => {
-    const getPokemon = useGetPokemonQuery(`${element.id}`);
-
-    if (getPokemon.isSuccess) {
-        return {
-            name: getPokemon.data.forms[0].name,
-            id: element.id,
-            img: getPokemon.data.forms[0].url,
-            // perSecond: null
-        }
-    }
-    // добавить проверку возвращаемых значений
-    
-}
-
-const isPokemonDataIncludesInLocalStorage = (data: any, userName) => {
+const isPokemonDataIncludesInLocalStorage = async (data: any, userName: any) => {
     const initialArray = data.pokemons;
     const finalArray = [];
     for (let index = 0; index < initialArray.length; index++) {
+        console.log('1 initial array)', initialArray[index]);
         if (initialArray[index].name == null || initialArray[index].img == null) {
-
-            const pokemon = addPokemonToStorage(initialArray[index]);
-            finalArray.push(pokemon);
-
+            console.log('2 id in initial array)', initialArray[index].id)
+            const response = await useGetPokemonQuery(`${initialArray[index].id}`);
+            console.log('3 response) ', response);
+            console.log('4 response status) ', response.status);
+            if (response.isSuccess) {
+                console.log('5 is response succes) ', 'yes');
+                finalArray[index] = {
+                    name: response.data.forms[0].name,
+                    id: initialArray[index].id,
+                    img: response.data.forms[0].url,
+                    // perSecond: null
+                };
+            }
+            console.log('6 final array by index) ', finalArray[index]);
 
         } else {
-            finalArray.push(initialArray[index]);
+            finalArray[index] = initialArray[index];
+            console.log('6 final array by index) ', finalArray[index]);
         }
         
         if (finalArray[index] !== undefined) {
             if (userName !== undefined) {
                 if (data.token !== undefined) {
+                    console.log('7 final array) ', finalArray);
+                    console.log('8 starting editing ls');
                     localStorage.setItem(userName, JSON.stringify({
                         token: data.token,
                         pokemons: finalArray
                     }))
+                    console.log('9) edited')
                 }
             }
         }
     }
-
-    // localStorage.setItem(userName, JSON.stringify({
-    //     token: data.token,
-    //     pokemons: finalArray
-    // }))
 }
 
 const GamePage = () => {
@@ -79,7 +69,6 @@ const GamePage = () => {
         JSON.parse(localStorage.getItem(name || '') || ''),
         name
     )
-    console.log(localStorage.getItem(name || '') || '')
 
 
     return (

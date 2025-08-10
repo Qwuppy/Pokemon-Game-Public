@@ -76,6 +76,7 @@ export const LoginForm = () => {
     const dispatch = useAppDispatch();
 
     const handleLogin = async (userName: any, password: any) => {
+
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
@@ -83,7 +84,7 @@ export const LoginForm = () => {
             password
         }).unwrap();
         if (isLoginError) {
-            alert(loginError)
+            console.log(loginError);
         } else {
             dispatch(setUser({
                 name: userName,
@@ -98,7 +99,7 @@ export const LoginForm = () => {
                         token: response,
                         pokemons: [
                             {
-                                name: 'null',
+                                name: null,
                                 id: getRandomNumber(),
                                 img: null,
                                 // perSecond: null

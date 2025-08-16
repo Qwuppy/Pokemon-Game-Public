@@ -9,7 +9,6 @@ export const pokemonApi = createApi({
     reducerPath: "pokemonApi",
     baseQuery: fetchBaseQuery({
         baseUrl: "https://pokeapi.co/api/v2/pokemon/"
-        // !!NO ID RIGHT NOW, NEED TO ADD RANDOM ID FUNC!!
     }),
     endpoints: (builder) => ({
         getPokemon: builder.query({

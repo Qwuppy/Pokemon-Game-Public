@@ -46,10 +46,8 @@ const isLoginIncludesInLocalStorage = (args: {userName: string, response: object
             token: args.response,
             pokemons: [
                 {
-                    name: null,
                     id: getRandomNumber(),
-                    img: null,
-                    // perSecond: null
+                    perSecond: null
                 }
             ]
         }))
@@ -77,6 +75,8 @@ export const LoginForm = () => {
 
     const handleLogin = async (userName: any, password: any) => {
 
+        localStorage.clear();
+
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
@@ -99,10 +99,8 @@ export const LoginForm = () => {
                         token: response,
                         pokemons: [
                             {
-                                name: null,
                                 id: getRandomNumber(),
-                                img: null,
-                                // perSecond: null
+                                perSecond: null
                             }
                         ]
                     }))
@@ -116,10 +114,8 @@ export const LoginForm = () => {
                     token: response,
                     pokemons: [
                         {
-                            name: null,
                             id: getRandomNumber(),
-                            img: null,
-                            // perSecond: null
+                            perSecond: null
                         }
                     ]
                 }))

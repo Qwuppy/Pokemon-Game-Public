@@ -9,7 +9,9 @@ import { useNavigate } from 'react-router-dom';
 import { useLoginUserMutation } from '../../redux/authApi';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
-import { getRandomNumber } from '../../redux/pokemonApi';
+import { useCreatePokemonFunc } from '../../redux/createPokemon';
+import { useEffect, useState } from 'react';
+
 
 
 const loginSchema = z.object({
@@ -34,30 +36,6 @@ const loginSchema = z.object({
 
 type FormFields = z.infer<typeof loginSchema>
 
-const isLoginIncludesInLocalStorage = (args: {userName: string, response: object}) => {
-    try {
-        const user = JSON.parse(localStorage.getItem(args.userName) || '');
-        
-        return user;
-    } catch (error) {
-
-
-        localStorage.setItem(args.userName, JSON.stringify({
-            token: args.response,
-            pokemons: [
-                {
-                    id: getRandomNumber(),
-                    perSecond: null
-                }
-            ]
-        }))
-        
-
-        const user = JSON.parse(localStorage.getItem(args.userName) || '');
-        return user;
-    }
-}
-
 export const LoginForm = () => {
     const [
         loginUser, 
@@ -69,59 +47,77 @@ export const LoginForm = () => {
         },
     ] = useLoginUserMutation();
     
+    const [userName, setUserName] = useState('');
+
     const navigate = useNavigate();
 
     const dispatch = useAppDispatch();
 
+    const { create, isCreated } = useCreatePokemonFunc(userName);
+
     const handleLogin = async (userName: any, password: any) => {
-
         localStorage.clear();
-
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
             email: `${userName}@gmail.com`,
             password
         }).unwrap();
+
         if (isLoginError) {
+
             console.log(loginError);
+
         } else {
+
             dispatch(setUser({
                 name: userName,
                 token: response
             }))
+            setUserName(userName);
+            try {
 
-            const user = isLoginIncludesInLocalStorage({userName, response})
+                const user = JSON.parse(localStorage.getItem(userName) || '');
 
-            if (("pokemons" in user) === true) {
-                if (user.pokemons[0] === null) {
+                // если код начал выполняться, значит пользователь есть, требуется проверка наличие раздела pokemons
+
+                if (("pokemons" in user) === true) {
+
+                    //если раздел pokemons есть, то проверить на то пустой ли первый pokemons
+                    //если да, то засетить пустой массив и создать покемона
+
+                    if (user.pokemons[0] === null) {
+                        localStorage.setItem(userName, JSON.stringify({
+                            token: response,
+                            pokemons: null
+                        }))
+                        await create();
+
+                    }
+                } else {
                     localStorage.setItem(userName, JSON.stringify({
                         token: response,
-                        pokemons: [
-                            {
-                                id: getRandomNumber(),
-                                perSecond: null
-                            }
-                        ]
+                        pokemons: null
                     }))
+                    await create();
+                        
+                    // если раздела pokemons нет, то засетить пустой массив и создать покемона
                 }
+                
+            } catch (error) {
+                console.log(error);
+
+                // ошибка = пользователя нет, требуется создание
                 localStorage.setItem(userName, JSON.stringify({
                     token: response,
-                    pokemons: user.pokemons
+                    pokemons: null
                 }))
-            } else {
-                localStorage.setItem(userName, JSON.stringify({
-                    token: response,
-                    pokemons: [
-                        {
-                            id: getRandomNumber(),
-                            perSecond: null
-                        }
-                    ]
-                }))
-            }    
+                await create();
+
+            }
             navigate('/GamePage', {replace:false});
         }
+        
     }
     const { 
         register, 

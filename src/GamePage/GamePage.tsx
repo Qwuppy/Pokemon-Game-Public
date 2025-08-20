@@ -8,36 +8,9 @@ import "./GamePageStyles.css"
 import "@fontsource/inter";
 import { useAppSelector } from "../redux/hooks";
 import { selectAuth } from "../redux/authSlice";
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useGetPokemonQuery } from "../redux/pokemonApi";
-import { useAppDispatch } from "../redux/hooks";
-import { selectedPokemons, setPokemons } from "../redux/pokemonSlice";
-
-const appendPokemonDataToPokemonState = async (pokemonId: any) => {
-
-    const dispatch = useAppDispatch();
-
-    const response = await useGetPokemonQuery(`${pokemonId}`);
-
-    if (response.isSuccess) {
-        dispatch(setPokemons([{
-            id: pokemonId,
-            name: response.data.forms[0].name,
-            imgUrl: response.data.forms[0].url,
-        }]))
-    }
-
-
-}
-
-const parseLocalStorageForPokemonData = async (data: any) => {
-    const initialArray = data.pokemons;
-    
-    for (let index = 0; index < initialArray.length; index++) {
-        appendPokemonDataToPokemonState(initialArray[index].id);
-    }
-}
+import { useEffect } from "react";
+import { selectedPokemons } from "../redux/pokemonSlice";
 
 const GamePage = () => {
     const navigate = useNavigate();
@@ -45,22 +18,14 @@ const GamePage = () => {
     const {name} = useAppSelector(selectAuth);
 
     const {pokemons} = useAppSelector(selectedPokemons);
-    console.log(pokemons);
+
     useEffect(() => {
         if (name === null) {
             navigate('/*');
         }
+        // console.log(pokemons);
     }, []); 
-    
-    parseLocalStorageForPokemonData(
-        JSON.parse(localStorage.getItem(name || '') || '')
-    )
-
-    // isPokemonDataIncludesInLocalStorage(
-    //     JSON.parse(localStorage.getItem(name || '') || ''),
-    //     name
-    // )
-
+    console.log(localStorage);
 
     return (
         <> 

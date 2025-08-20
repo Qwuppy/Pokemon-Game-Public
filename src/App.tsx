@@ -1,13 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AuthPage from "./AuthPage/AuthPage";
 import GamePage from "./GamePage/GamePage";
-import { useAppDispatch } from "./redux/hooks";
-import { useEffect } from "react";
-import { setUser } from "./redux/authSlice";
 import { Provider } from "react-redux";
 import { store } from "./redux/store";
-import { ApiProvider } from "@reduxjs/toolkit/query/react";
-import { pokemonApi } from "./redux/pokemonApi";
 
 function App() {
 

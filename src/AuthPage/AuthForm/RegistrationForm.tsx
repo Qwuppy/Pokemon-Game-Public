@@ -4,9 +4,8 @@ import { z } from 'zod'
 import { InputLoginComponent } from './InputsFolder/InputLogin'
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { InputConfirmPasswordComponent } from './InputsFolder/InputConfirmPassword';
-import { data, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useRegisterUserMutation } from '../../redux/authApi';
-import { useEffect } from 'react';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
 
@@ -61,12 +60,27 @@ export const RegistrationForm = () => {
     const dispatch = useAppDispatch();
 
     const handleRegister = async (userName: any, password: any) => {
-        registerUser({
+
+        const response = await registerUser({
             companyName: `${userName}Company`,
             userName, 
             email: `${userName}@gmail.com`,
             password
-        });
+        }).unwrap();
+        
+        if (isRegisterError) {
+            alert(registerError)
+        } else {
+            dispatch(setUser({
+                name: userName,
+                token: response
+            }))
+            localStorage.setItem(userName, JSON.stringify({
+                token: response,
+                pokemons: [123]
+            }))
+            navigate('/GamePage', {replace:false});
+        }
     }
 
     const { 
@@ -82,20 +96,6 @@ export const RegistrationForm = () => {
     }
         // console.log(data.login, data.password);
         // navigate('/GamePage', {replace:false});
-
-    useEffect(() => {
-        // console.log(loginData.result);
-        if (isRegisterSucces) {
-            dispatch(setUser({
-                // name: registerData.result.name,
-                token: registerData
-            }))
-            navigate('/GamePage', {replace:false});
-        }
-        if (isRegisterError) {
-            console.log(registerError);
-        }
-    }, [isRegisterSucces]);
 
     return (
         <div className='registrationForm'>

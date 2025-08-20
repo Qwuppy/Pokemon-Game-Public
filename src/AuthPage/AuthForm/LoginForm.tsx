@@ -7,9 +7,12 @@ import { InputLoginComponent } from './InputsFolder/InputLogin';
 import { InputPasswordComponent } from './InputsFolder/InputPassword';
 import { useNavigate } from 'react-router-dom';
 import { useLoginUserMutation } from '../../redux/authApi';
-import { useEffect } from 'react';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
+import { useCreatePokemonFunc } from '../../redux/createPokemon';
+import { useEffect, useState } from 'react';
+
+
 
 const loginSchema = z.object({
     login: z.string()
@@ -34,7 +37,6 @@ const loginSchema = z.object({
 type FormFields = z.infer<typeof loginSchema>
 
 export const LoginForm = () => {
-
     const [
         loginUser, 
         {
@@ -45,19 +47,78 @@ export const LoginForm = () => {
         },
     ] = useLoginUserMutation();
     
+    const [userName, setUserName] = useState('');
+
     const navigate = useNavigate();
 
     const dispatch = useAppDispatch();
 
+    const { create, isCreated } = useCreatePokemonFunc(userName);
+
     const handleLogin = async (userName: any, password: any) => {
-        loginUser({ 
+        localStorage.clear();
+        const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
             email: `${userName}@gmail.com`,
             password
-        });
-    }
+        }).unwrap();
 
+        if (isLoginError) {
+
+            console.log(loginError);
+
+        } else {
+
+            dispatch(setUser({
+                name: userName,
+                token: response
+            }))
+            setUserName(userName);
+            try {
+
+                const user = JSON.parse(localStorage.getItem(userName) || '');
+
+                // если код начал выполняться, значит пользователь есть, требуется проверка наличие раздела pokemons
+
+                if (("pokemons" in user) === true) {
+
+                    //если раздел pokemons есть, то проверить на то пустой ли первый pokemons
+                    //если да, то засетить пустой массив и создать покемона
+
+                    if (user.pokemons[0] === null) {
+                        localStorage.setItem(userName, JSON.stringify({
+                            token: response,
+                            pokemons: null
+                        }))
+                        await create();
+
+                    }
+                } else {
+                    localStorage.setItem(userName, JSON.stringify({
+                        token: response,
+                        pokemons: null
+                    }))
+                    await create();
+                        
+                    // если раздела pokemons нет, то засетить пустой массив и создать покемона
+                }
+                
+            } catch (error) {
+                console.log(error);
+
+                // ошибка = пользователя нет, требуется создание
+                localStorage.setItem(userName, JSON.stringify({
+                    token: response,
+                    pokemons: null
+                }))
+                await create();
+
+            }
+            navigate('/GamePage', {replace:false});
+        }
+        
+    }
     const { 
         register, 
         handleSubmit, 
@@ -65,23 +126,11 @@ export const LoginForm = () => {
     } = useForm<FormFields>({
         resolver: zodResolver(loginSchema)
     });
-
+    
     const onSubmit: SubmitHandler<FormFields> = (data) => { 
+
         handleLogin(data.login, data.password); 
     }
-
-    useEffect(() => {
-        if (isLoginSucces) {
-            dispatch(setUser({
-                // name: loginData.result.name,
-                token: loginData.token
-            }))
-            navigate('/GamePage', {replace:false});
-        }
-        if (isLoginError) {
-            console.log(loginError);
-        }
-    }, [isLoginSucces]);
 
     return (
         <div className='loginForm'>

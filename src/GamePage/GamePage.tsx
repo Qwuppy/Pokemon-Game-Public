@@ -6,15 +6,26 @@ import GamePageShopComponent from "./GamePageContent/GamePageShop/GamePageShop";
 import GamePageHeaderComponent from "./GamePageHeader/GamePageHeader";
 import "./GamePageStyles.css"
 import "@fontsource/inter";
-
-
-
+import { useAppSelector } from "../redux/hooks";
+import { selectAuth } from "../redux/authSlice";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { selectedPokemons } from "../redux/pokemonSlice";
 
 const GamePage = () => {
+    const navigate = useNavigate();
 
-    // const {name} = useAppSelector(selectAuth)
+    const {name} = useAppSelector(selectAuth);
 
-    // const navigate = useNavigate();
+    const {pokemons} = useAppSelector(selectedPokemons);
+
+    useEffect(() => {
+        if (name === null) {
+            navigate('/*');
+        }
+        // console.log(pokemons);
+    }, []); 
+    console.log(localStorage);
 
     return (
         <> 

@@ -18,16 +18,12 @@ export const authSlice = createSlice({
         setUser: (
             state, 
             action: PayloadAction<{
-                // name: string; 
+                name: string; 
                 token: string
             }>
         ) => {
-            localStorage.setItem("user", JSON.stringify({
-                // name: action.payload.name,
-                token: action.payload.token
-            }));
-            // state.name = action.payload.name;
-            state.token = action.payload.token;
+            localStorage.setItem("activeUser", JSON.stringify(action.payload.name));
+            state.name = action.payload.name;
         }
     }
 })
@@ -37,3 +33,4 @@ export const selectAuth = (state: RootState) => state.auth;
 export const { setUser } = authSlice.actions;
 
 export default authSlice.reducer; 
+

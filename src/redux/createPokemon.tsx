@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useGetPokemonQuery } from "./pokemonApi"
 import { useAppDispatch } from "./hooks";
 import { setPokemons } from "./pokemonSlice";
+import { useNavigate } from "react-router-dom";
 
 const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
 
@@ -19,25 +20,29 @@ const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
                 }
             ]
         }))
-        console.log(localStorage.getItem(userName || '') || '')
+        // console.log(localStorage.getItem(userName || '') || '')
     }
-
 
 }
 
 export const useCreatePokemonFunc = (userName: string) => {
 
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
 
     const [id, setId] = useState<string | null>(null);
-    const [isCreated, setIsCreated] = useState(false);
+    const [needNavigate, setNeedNavigate] = useState(false);
+
     const response = useGetPokemonQuery(id!, {skip: !id});
 
-    const create = async () => {
+    const create = async (isNeedToNavigate: boolean) => {
+
+        setNeedNavigate(isNeedToNavigate);
 
         const randomId = (Math.floor(Math.random() * 20) + 1).toString();
+
         setId(randomId);
-        setIsCreated(false);
+
     }
 
     useEffect(() => {
@@ -49,9 +54,12 @@ export const useCreatePokemonFunc = (userName: string) => {
                 imgUrl: pokemonData.url,
             }]))
             setPokemonDataToLocalStorage(userName, pokemonData);
-            setIsCreated(true);
+
+            if (needNavigate == true) {
+                navigate('/GamePage', {replace:false});
+            }
         }
     }, [response.isSuccess])
 
-    return {create, response, isCreated}
+    return {create, response }
 }

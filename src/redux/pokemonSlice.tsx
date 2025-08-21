@@ -26,7 +26,11 @@ export const pokemonSlice = createSlice({
             state, 
             action: PayloadAction<PokemonData[]>
         ) => {
-            state.pokemons = [...state.pokemons, ...action.payload];
+            if (state.pokemons[0].id == null) {
+                state.pokemons = action.payload;
+            } else {
+                state.pokemons = [...state.pokemons, ...action.payload];
+            }
         },
     }
 })

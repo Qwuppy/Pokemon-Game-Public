@@ -53,7 +53,7 @@ export const LoginForm = () => {
 
     const dispatch = useAppDispatch();
 
-    const { create, isCreated } = useCreatePokemonFunc(userName);
+    const { create } = useCreatePokemonFunc(userName);
 
     const handleLogin = async (userName: any, password: any) => {
         localStorage.clear();
@@ -91,15 +91,17 @@ export const LoginForm = () => {
                             token: response,
                             pokemons: null
                         }))
-                        await create();
-
+                        await create(true);
                     }
+
+                    navigate('/GamePage', {replace:false});
+
                 } else {
                     localStorage.setItem(userName, JSON.stringify({
                         token: response,
                         pokemons: null
                     }))
-                    await create();
+                    await create(true);
                         
                     // если раздела pokemons нет, то засетить пустой массив и создать покемона
                 }
@@ -112,10 +114,9 @@ export const LoginForm = () => {
                     token: response,
                     pokemons: null
                 }))
-                await create();
+                await create(true);
 
             }
-            navigate('/GamePage', {replace:false});
         }
         
     }

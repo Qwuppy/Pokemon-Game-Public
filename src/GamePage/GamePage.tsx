@@ -23,9 +23,9 @@ const GamePage = () => {
         if (name === null) {
             navigate('/*');
         }
-        // console.log(pokemons);
+        console.log(pokemons);
     }, []); 
-    console.log(localStorage);
+    // console.log(localStorage);
 
     return (
         <> 

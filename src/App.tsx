@@ -3,6 +3,7 @@ import AuthPage from "./AuthPage/AuthPage";
 import GamePage from "./GamePage/GamePage";
 import { Provider } from "react-redux";
 import { store } from "./redux/store";
+import AuthorizedGuard from "./AuthPage/AuthForm/withValidation";
 
 function App() {
 
@@ -21,7 +22,9 @@ function App() {
                 <Route path="*" element={<AuthPage/>}/>
                 <Route path="GamePage" element={
                     <Provider store={store}>
-                        <GamePage/>
+                        <AuthorizedGuard>
+                            <GamePage/>
+                        </AuthorizedGuard>
                     </Provider>
                 }/>
             </Routes>

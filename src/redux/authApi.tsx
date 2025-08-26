@@ -40,11 +40,13 @@ export const authApi = createApi({
                 };
             },
         }),
-        // register: builder.mutation({
-        //     query
-        // })
+        refreshToken: builder.mutation({
+            query: (token) => ({
+                url: `refresh?refresh_token=${token.refreshToken}`,
+                method: 'get',
+            })
+        })
     }),
 });
 
-
-export const { useLoginUserMutation, useRegisterUserMutation } = authApi;
+export const { useLoginUserMutation, useRegisterUserMutation, useRefreshTokenMutation } = authApi;

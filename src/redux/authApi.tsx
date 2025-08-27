@@ -9,7 +9,8 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 export const authApi = createApi({
     reducerPath: 'authApi',
     baseQuery: fetchBaseQuery({
-        baseUrl: "https://cafe-admin-api-production.up.railway.app/auth"
+        baseUrl: "https://cafe-admin-api-production.up.railway.app/auth",
+        credentials: 'include'
     }),
     endpoints: (builder) => ({
         loginUser: builder.mutation({
@@ -40,9 +41,9 @@ export const authApi = createApi({
                 };
             },
         }),
-        refreshToken: builder.mutation({
-            query: (token) => ({
-                url: `refresh?refresh_token=${token.refreshToken}`,
+        refreshToken: builder.mutation <any, void> ({
+            query: () => ({
+                url: `/refresh`,
                 method: 'get',
             })
         })

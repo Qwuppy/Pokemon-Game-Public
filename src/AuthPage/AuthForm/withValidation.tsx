@@ -10,36 +10,36 @@ type AuthorizedGuardProps = {
 }
 
 
-
 const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
 
         const {name} = useAppSelector(selectAuth);
         const navigate = useNavigate();
 
         const userData = JSON.parse(localStorage.getItem(name || '') || '');
-
-        const userToken = userData.token;
-    
-        console.log(userToken);
+        const userPokemons = userData.pokemons
 
         const [refreshToken] = useRefreshTokenMutation();
 
-
-
-
         useEffect(() => {
-            const handleRefresh = async () => {
-                console.log(userToken);
-                const response = await refreshToken({ refreshToken: userToken}).unwrap();
-                console.log(response);
-                // return response
+            const handleRefresh = async () => {               
+                try {
+
+                    const response = await refreshToken().unwrap();
+                    localStorage.setItem(name, JSON.stringify({
+                        token: response.access_token,
+                        pokemons: userPokemons
+                    }))
+
+                } catch (error) {
+
+                    console.log('refresh failed, ', error);
+                    navigate('/*');
+                    
+                }
+
             }
-            
-            if (userToken) {
-                handleRefresh();
-                navigate('/*');
-            }
-        }, [userToken, navigate])
+            handleRefresh();
+        }, [navigate])
 
 
         

@@ -20,7 +20,6 @@ const GamePageHeaderComponent = () => {
 
     useEffect(() => {
         const balanceCount = setInterval(() => {
-            // dispatch(autoIncrementByAmount(100));
             dispatch(autoIncrementByAmount(weightRef.current * 10));
         }, 1000);
         return () => clearInterval(balanceCount);

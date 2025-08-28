@@ -1,7 +1,7 @@
 import { useState } from "react";
-import ClosedMyPokemonsContainer from "./Containers/ClosedContainer";
+import "./MyPokemonsStyles.css"
 import OpenedMyPokemonsContainer from "./Containers/OpenedContainer";
-
+import ClosedMyPokemonsContainer from "./Containers/ClosedContainer";
 
 
 const MyPokemonsComponent = () => {

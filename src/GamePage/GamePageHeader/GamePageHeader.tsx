@@ -22,7 +22,7 @@ const GamePageHeaderComponent = () => {
         const balanceCount = setInterval(() => {
             // dispatch(autoIncrementByAmount(100));
             dispatch(autoIncrementByAmount(weightRef.current * 10));
-        }, 2000);
+        }, 1000);
         return () => clearInterval(balanceCount);
     }, [dispatch]);
 
@@ -38,7 +38,7 @@ const GamePageHeaderComponent = () => {
                         <img src="src\img\a4d8050ffc856054173b9be93a4b1335564f53c1.png" alt="" />
                     </div>
                     <div className="count">
-                        <p className="yellow-text-with-blue-border">{count} ({weightRef.current * 10} per 2s)</p>
+                        <p className="yellow-text-with-blue-border">{count} ({weightRef.current * 10} per 1s)</p>
                     </div>
                 </div>
             </div>

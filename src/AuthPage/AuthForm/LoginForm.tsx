@@ -10,7 +10,7 @@ import { useLoginUserMutation } from '../../redux/authApi';
 import { useAppDispatch } from '../../redux/hooks';
 import { setUser } from '../../redux/authSlice';
 import { useCreatePokemonFunc } from '../../redux/createPokemon';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 
 
@@ -130,7 +130,8 @@ export const LoginForm = () => {
     
     const onSubmit: SubmitHandler<FormFields> = (data) => { 
 
-        handleLogin(data.login, data.password); 
+        handleLogin(data.login, data.password);
+         
     }
 
     return (

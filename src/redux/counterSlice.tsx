@@ -18,16 +18,16 @@ export const counterSlice = createSlice({
         autoIncrementByAmount: (state, action: PayloadAction<number>) => {
             state.value += action.payload
         },
-        increment: (state) => {
-            state.value += 200
+        incrementByAmount: (state, action: PayloadAction<number>) => {
+            state.value += action.payload
         },
-        decrement: (state) => {
-            state.value -= 200
+        decrementByAmount: (state, action: PayloadAction<number>) => {
+            state.value -= action.payload
         },
         
     },
 })
 
-export const { increment, decrement, autoIncrement, autoIncrementByAmount } = counterSlice.actions
+export const { incrementByAmount, decrementByAmount, autoIncrement, autoIncrementByAmount } = counterSlice.actions
 
 export default counterSlice.reducer

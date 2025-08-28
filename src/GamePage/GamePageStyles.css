@@ -12,7 +12,6 @@
 }
 
 .border {
-    border: 1px solid red;
     position: relative;
     width: 1440px;
     height: 863px;
@@ -109,22 +108,34 @@
     width: 728px;
 }
 
-.border .openclosecont .closedContainer {
+.border .openclosecont .box-shadow{
     width: 728px;
-    height: 60px;
     position: relative;
     box-shadow: 0px 0px 16px 0px rgba(58, 58, 58, 0.1);
     border-radius: 16px;
 }
 
-.border .openclosecont .text {
+.border .openclosecont .header {
+    width: 728px;
+    height: 60px;
+    position: relative;
+    box-shadow: none;
+}
+
+.border .openclosecont .itemsArea {
+    width: 696px;
+    position: relative;
+    padding: 0 16px 20px 16px;
+}
+
+.border .openclosecont .header .text {
     float: left;
     width: 165px;
     height: 29px;
     margin: 16px 0 15px 16px;
 }
 
-.border .openclosecont .text p {
+.border .openclosecont .header .text p {
     margin: 0;
     padding: 0;
     font-weight: 700;
@@ -133,14 +144,14 @@
     letter-spacing: 0%;
 }
 
-.border .openclosecont .openArrow {
+.border .openclosecont .header .openArrow {
     float: right;
     width: 28px;
     height: 28px;
     margin: 16px 16px 16px 0;
 }
 
-.border .openclosecont .openArrow button {
+.border .openclosecont .header .openArrow button {
     border: none;
     position: absolute;
     top: 20px;
@@ -155,25 +166,8 @@
     color: none;
 }
 
-.border .openclosecont .openArrow button svg {
+.border .openclosecont .header .openArrow button svg {
     z-index: -1;
     margin: 0 0;
     padding: 0 0;
-}
-
-.border .shop {
-    width: 320px;
-    height: 725px;
-    box-shadow: 0px 0px 16px 0px rgba(58, 58, 58, 0.1);
-    border-radius: 16px;
-}
-
-.border .shop p {
-    width: 61px;
-    height: 29px;
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 29px;
-    letter-spacing: 0%;
-    margin: 16px 243px 16px 16px;
 }

@@ -1,8 +1,9 @@
 import { useEffect, type ReactNode } from "react";
 import { selectAuth } from "../../redux/authSlice";
-import { useAppSelector } from "../../redux/hooks";
+import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { useNavigate } from "react-router-dom";
 import { useRefreshTokenMutation } from "../../redux/authApi";
+import { setWeight } from "../../redux/weightSlice";
 
 
 type AuthorizedGuardProps = {
@@ -14,6 +15,7 @@ const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
 
         const {name} = useAppSelector(selectAuth);
         const navigate = useNavigate();
+        const dispatch = useAppDispatch();
 
         const userData = JSON.parse(localStorage.getItem(name || '') || '');
         const userPokemons = userData.pokemons
@@ -39,6 +41,7 @@ const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
 
             }
             handleRefresh();
+            dispatch(setWeight(`${name}`));
         }, [navigate])
 
 

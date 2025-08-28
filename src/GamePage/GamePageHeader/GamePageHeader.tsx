@@ -1,18 +1,27 @@
 import type { RootState } from "../../redux/store"
 import { useDispatch } from "react-redux"
 import { useSelector } from "react-redux"
-import { decrement, increment, autoIncrement } from "../../redux/counterSlice"
-import { useEffect } from "react"
-
+import { decrement, increment, autoIncrementByAmount } from "../../redux/counterSlice"
+import { useEffect, useRef } from "react"
+import { useAppSelector } from "../../redux/hooks"
+import { selectAuth } from "../../redux/authSlice"
 
 const GamePageHeaderComponent = () => {
 
     const count = useSelector((state: RootState) => state.counter.value)
     const dispatch = useDispatch()
+    const { name } = useAppSelector(selectAuth);
+    const weight = useSelector((state: RootState) => state.weight.value)
+    const weightRef = useRef(weight)
+
+    useEffect(() => {
+        weightRef.current = weight
+    }, [weight]);
 
     useEffect(() => {
         const balanceCount = setInterval(() => {
-            dispatch(autoIncrement());
+            // dispatch(autoIncrementByAmount(100));
+            dispatch(autoIncrementByAmount(weightRef.current * 10));
         }, 2000);
         return () => clearInterval(balanceCount);
     }, [dispatch]);
@@ -31,7 +40,7 @@ const GamePageHeaderComponent = () => {
                         <img src="src\img\a4d8050ffc856054173b9be93a4b1335564f53c1.png" alt="" />
                     </div>
                     <div className="count">
-                        <p className="yellow-text-with-blue-border">{count} (100 per 2s)</p>
+                        <p className="yellow-text-with-blue-border">{count} ({weightRef.current * 10} per 2s)</p>
                     </div>
                 </div>
             </div>

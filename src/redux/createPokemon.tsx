@@ -3,6 +3,7 @@ import { useGetPokemonQuery } from "./pokemonApi"
 import { useAppDispatch } from "./hooks";
 import { setPokemons } from "./pokemonSlice";
 import { useNavigate } from "react-router-dom";
+import { setWeight } from "./weightSlice";
 
 const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
 
@@ -16,7 +17,7 @@ const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
                 {
                     name: pokemonData.name,
                     imgUrl: pokemonData.url,
-                    weight: null
+                    weight: 1
                 }
             ]
         }))
@@ -54,6 +55,7 @@ export const useCreatePokemonFunc = (userName: string) => {
                 imgUrl: pokemonData.url,
             }]))
             setPokemonDataToLocalStorage(userName, pokemonData);
+            dispatch(setWeight(`${userName}`));
 
             if (needNavigate == true) {
                 navigate('/GamePage', {replace:false});

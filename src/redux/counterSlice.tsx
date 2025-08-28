@@ -1,5 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit"
-
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
 
 export interface CounterState {
     value: number 
@@ -16,6 +15,9 @@ export const counterSlice = createSlice({
         autoIncrement: (state) => {
             state.value += 100
         },
+        autoIncrementByAmount: (state, action: PayloadAction<number>) => {
+            state.value += action.payload
+        },
         increment: (state) => {
             state.value += 200
         },
@@ -26,6 +28,6 @@ export const counterSlice = createSlice({
     },
 })
 
-export const { increment, decrement, autoIncrement } = counterSlice.actions
+export const { increment, decrement, autoIncrement, autoIncrementByAmount } = counterSlice.actions
 
 export default counterSlice.reducer

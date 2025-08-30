@@ -5,9 +5,6 @@ import "./GamePageShopStyles.css"
 const GamePageShopComponent = () => {
 
     const dispatch = useAppDispatch();
-
-
-
     
     return (
         <div className="container shop">

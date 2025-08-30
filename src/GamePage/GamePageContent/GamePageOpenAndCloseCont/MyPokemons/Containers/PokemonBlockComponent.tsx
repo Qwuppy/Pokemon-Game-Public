@@ -1,6 +1,10 @@
+import { useState } from "react";
+import { PokemonWindowComponent } from "./PokemonWindow/PokemonModalWindow";
+
 interface PokemonProps {
     pokemonData: {
         name: string;
+        nickName: string
         imgUrl: string;
         weight: number;
     }
@@ -8,11 +12,21 @@ interface PokemonProps {
 
 export const PokemonBlockComponent = ({pokemonData}: PokemonProps) => {
     
+
+    const [modalOpen, setModalOpen] = useState(false);
+
+    const closeModal = () => {
+        setModalOpen(false);
+    }
+
     return (
         <div className="pokemonBlock example">
             <div className="pokemonHeader">
-                <p className="pokemonNickName">{pokemonData.name}</p>
-                <img src="src\img\settings.png" alt="" className="settings"/>
+                <p className="pokemonNickName">{pokemonData.nickName}</p>
+                <img src="src\img\settings.png" alt="" className="settings" onClick={() => setModalOpen(true)}/>
+                { 
+                    modalOpen && (<PokemonWindowComponent onClick={() => closeModal()} pokemonData={pokemonData}/>)
+                }
             </div>
             <div className="pokemonSprite">
                 <img src={pokemonData.imgUrl} alt="" />

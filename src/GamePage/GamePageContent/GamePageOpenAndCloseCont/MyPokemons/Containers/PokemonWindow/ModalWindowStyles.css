@@ -1,0 +1,82 @@
+.pokemonModalWindow {
+    position: fixed;
+    width: 572px;
+    height: 428px;
+    top: 252px;
+    left: 694px;
+    margin: 0 0;
+    border-radius: 2px;
+    box-shadow: 0px 9px 28px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 3px 6px -4px rgba(0, 0, 0, 0.12);
+    z-index: 3;
+    border: 1px solid red;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+.pokemonModalWindow .header {
+    position: relative;
+    max-width: 524px;
+    max-height: 24px;
+    box-shadow: none;
+    justify-content: space-between;
+    padding: 16px 24px 16px 24px;
+    display: flex;
+    margin: 0 0;
+}
+
+.pokemonModalWindow .header h5 {
+    width: 238px;
+    height: 24px;
+    font-family: 'Roboto';
+    float: left;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: rgba(0, 0, 0, 0.85);
+    margin: 0 0;
+}
+
+.pokemonModalWindow .header img {
+    float: right;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.pokemonModalWindow .footer {
+    width: 89px;
+    height: 32px;
+    padding: 10px 16px 10px 467px;
+}
+
+.pokemonModalWindow .footer button {
+    float: right;
+    width: 89px;
+    height: 32px;
+    padding: 4px 15px;
+    background-color: rgba(54, 95, 172, 1);
+    border: 1px solid var(--Secondary, rgba(54, 95, 172, 1));
+    border-radius: 2px;
+    box-shadow: 0px 2px 0px 0px rgba(0, 0, 0, 0.043);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0%;
+    text-align: center;
+    color: rgba(255, 255, 255, 1);
+    cursor: pointer;
+}
+
+
+
+.pokemonModalWindow .content {
+    width: 572px;
+    height: 320px;
+    border: 1px solid red;
+}

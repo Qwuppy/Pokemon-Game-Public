@@ -43,10 +43,12 @@
     width: 20px;
     height: 20px;
     position: relative;
+    cursor: pointer;
 }
 .border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .settings img {
     width: 20px;
     height: 20px;
+    cursor: pointer;
 }
 
 .border .openclosecont .itemsArea .pokemonBlock .pokemonSprite {

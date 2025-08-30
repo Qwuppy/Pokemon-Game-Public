@@ -9,10 +9,14 @@ interface PokemonData {
     weight: number | null,
 }
 
+interface ChangePokemonNickNamePayload {
+    name: string | null,
+    id: number | null,
+}
+
 export interface PokemonState {
     pokemons: PokemonData[],
 }
-
 
 const initialState: PokemonState = {
     pokemons: [
@@ -58,12 +62,22 @@ export const pokemonSlice = createSlice({
                 state.pokemons = [...state.pokemons, ...newPokemons]
             }
         },
+        changePokemonNickName: (
+            state,
+            action: PayloadAction<ChangePokemonNickNamePayload>
+        ) => {
+            const { id, name } = action.payload;
+            const pokemon = state.pokemons.find(p => p.id === id)
+            if (pokemon) {
+                pokemon.name = name;
+            }
+        }
     }
 })
 
 export const selectedPokemons = (state: RootState) => state.pokemons;
 
-export const { setPokemons } = pokemonSlice.actions;
+export const { setPokemons, changePokemonNickName } = pokemonSlice.actions;
 
 export default pokemonSlice.reducer;
 

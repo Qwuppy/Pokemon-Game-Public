@@ -1,0 +1,85 @@
+.border .openclosecont .itemsArea {
+    width: 696px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock {
+    width: 141px;
+    height: 223px;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0px 0px 16px 0px rgba(58, 58, 58, 0.1);
+}
+
+.border .openclosecont .itemsArea .pokemonBlock p {
+    margin: 0 0;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: rgba(0, 0, 0, 1);
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader {
+    width: 141px;
+    height: 20px;
+    justify-content: space-between;
+    position: relative;
+    display: inline-flex;
+    margin: 0;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .pokemonNickName {
+    float: left;
+    font-weight: 700;
+    font-style: bold;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .settings {
+    float: right;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    cursor: pointer;
+}
+.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .settings img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonSprite {
+    width: 141px;
+    height: 141px;
+    position: relative;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonSprite img {
+    width: 141px;
+    height: 141px;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonWeight,
+.border .openclosecont .itemsArea .pokemonBlock .pokemonPerSecond {
+    width: 141px;
+    height: 19px;
+    justify-content: space-between;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonWeight .text,
+.border .openclosecont .itemsArea .pokemonBlock .pokemonPerSecond .text {
+    font-style: bold;
+    float: left;
+    font-weight: 700;
+}
+
+.border .openclosecont .itemsArea .pokemonBlock .pokemonWeight .value,
+.border .openclosecont .itemsArea .pokemonBlock .pokemonPerSecond .value {
+    font-style: medium;
+    float: right;
+    font-weight: 500;
+}

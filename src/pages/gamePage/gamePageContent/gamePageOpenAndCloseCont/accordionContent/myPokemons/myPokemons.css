@@ -1,11 +1,12 @@
-.border .openclosecont .itemsArea {
+.myPokemonsList{
+    padding: 16px;
     width: 696px;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock {
+.myPokemonsList .pokemonBlock {
     width: 141px;
     height: 223px;
     border-radius: 16px;
@@ -16,7 +17,7 @@
     box-shadow: 0px 0px 16px 0px rgba(58, 58, 58, 0.1);
 }
 
-.border .openclosecont .itemsArea .pokemonBlock p {
+.myPokemonsList .pokemonBlock p {
     margin: 0 0;
     font-size: 16px;
     line-height: 100%;
@@ -24,7 +25,7 @@
     color: rgba(0, 0, 0, 1);
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader {
+.myPokemonsList .pokemonBlock .pokemonHeader {
     width: 141px;
     height: 20px;
     justify-content: space-between;
@@ -33,52 +34,52 @@
     margin: 0;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .pokemonNickName {
+.myPokemonsList .pokemonBlock .pokemonHeader .pokemonNickName {
     float: left;
     font-weight: 700;
     font-style: bold;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .settings {
+.myPokemonsList .pokemonBlock .pokemonHeader .settings {
     float: right;
     width: 20px;
     height: 20px;
     position: relative;
     cursor: pointer;
 }
-.border .openclosecont .itemsArea .pokemonBlock .pokemonHeader .settings img {
+.myPokemonsList .pokemonBlock .pokemonHeader .settings img {
     width: 20px;
     height: 20px;
     cursor: pointer;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonSprite {
+.myPokemonsList .pokemonBlock .pokemonSprite {
     width: 141px;
     height: 141px;
     position: relative;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonSprite img {
+.myPokemonsList .pokemonBlock .pokemonSprite img {
     width: 141px;
     height: 141px;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonWeight,
-.border .openclosecont .itemsArea .pokemonBlock .pokemonPerSecond {
+.myPokemonsList .pokemonBlock .pokemonWeight,
+.myPokemonsList .pokemonBlock .pokemonPerSecond {
     width: 141px;
     height: 19px;
     justify-content: space-between;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonWeight .text,
-.border .openclosecont .itemsArea .pokemonBlock .pokemonPerSecond .text {
+.myPokemonsList .pokemonBlock .pokemonWeight .text,
+.myPokemonsList .pokemonBlock .pokemonPerSecond .text {
     font-style: bold;
     float: left;
     font-weight: 700;
 }
 
-.border .openclosecont .itemsArea .pokemonBlock .pokemonWeight .value,
-.border .openclosecont .itemsArea .pokemonBlock .pokemonPerSecond .value {
+.myPokemonsList .pokemonBlock .pokemonWeight .value,
+.myPokemonsList .pokemonBlock .pokemonPerSecond .value {
     font-style: medium;
     float: right;
     font-weight: 500;

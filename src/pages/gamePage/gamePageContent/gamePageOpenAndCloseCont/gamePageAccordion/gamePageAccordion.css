@@ -1,0 +1,31 @@
+.accordionSection p {
+    margin: 0 0;
+}
+
+.accordionSection {
+    width: 728px;
+    box-shadow: 0px 0px 16px 0px rgba(58, 58, 58, 0.1);
+    position: relative;
+}
+
+.accordionSection .accordionHeader {
+    margin: 16px 16px 0 16px; 
+    width: 696px;
+    height: 44px;
+}
+
+.accordionSection .accordionHeader .yellow-text-with-blue-border {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: 0;
+    float: left;
+}
+
+.accordionSection .accordionHeader .img {
+    float: right;
+}
+
+.accordionSection .accordionContentContainer {
+    overflow: hidden;
+}

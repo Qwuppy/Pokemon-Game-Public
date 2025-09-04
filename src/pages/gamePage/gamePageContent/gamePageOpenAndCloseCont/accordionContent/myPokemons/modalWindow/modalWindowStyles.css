@@ -28,7 +28,6 @@
 }
 
 .pokemonModalWindow .pokemonModalWindowHeader h5 {
-    width: 238px;
     height: 24px;
     font-family: 'Roboto';
     float: left;
@@ -41,7 +40,7 @@
     margin: 0 0;
 }
 
-.pokemonModalWindow .pokemonModalWindowHeader img {
+.pokemonModalWindow .pokemonModalWindowHeader .img {
     float: right;
     width: 16px;
     height: 16px;

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { PokemonWindowComponent } from "./PokemonWindow/pokemonModalWindow";
 import Settings from '../../../../../../shared/assets/setting.svg?react';
-
+import './myPokemons.css'
+import { PokemonWindowComponent } from "./modalWindow/pokemonModalWindow";
 
 interface PokemonProps {
     pokemonData: {
@@ -12,8 +12,7 @@ interface PokemonProps {
     }
 }
 
-export const PokemonBlockComponent = ({pokemonData}: PokemonProps) => {
-    
+export const MyPokemonsComponent = ({pokemonData}: PokemonProps) => {
 
     const [modalOpen, setModalOpen] = useState(false);
 
@@ -43,6 +42,4 @@ export const PokemonBlockComponent = ({pokemonData}: PokemonProps) => {
             </div>
         </div>
     )
-
-
 }

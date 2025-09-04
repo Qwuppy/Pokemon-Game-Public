@@ -1,12 +1,13 @@
 import Chevrondown from '../../../../../shared/assets/chevronDown.svg?react';
 
-const GardenComponent = () => {
+const HuntComponentOld = () => {
 
+    
     return (
-        <div className="container box-shadow garden">
+        <div className="container box-shadow hunt">
             <div className="header">
                 <div className="text">
-                    <p className="yellow-text-with-blue-border">Garden</p>
+                    <p className="yellow-text-with-blue-border">Hunt</p>
                 </div>
                 <div className="openArrow">
                     <button></button>
@@ -15,7 +16,4 @@ const GardenComponent = () => {
             </div>
         </div>
     )
-
 }
-
-export default GardenComponent

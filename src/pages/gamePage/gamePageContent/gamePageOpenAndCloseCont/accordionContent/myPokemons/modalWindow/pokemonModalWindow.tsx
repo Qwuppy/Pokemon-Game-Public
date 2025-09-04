@@ -1,4 +1,5 @@
 import "./ModalWindowStyles.css"
+import CloseButton from '../../../../../../../shared/assets/Close.svg?react'
 
 export const PokemonWindowComponent = ({onClick, pokemonData}: any) => {
     return (
@@ -6,7 +7,7 @@ export const PokemonWindowComponent = ({onClick, pokemonData}: any) => {
             <div className="pokemonModalWindow">
                 <div className="pokemonModalWindowHeader "> 
                     <h5>Управление покемоном {pokemonData.nickName}</h5>
-                    <img src="src\img\CloseImgForModalWindow.png" alt="" onClick={onClick}/>
+                    <CloseButton className='img'onClick={onClick}/>
                 </div>
                 <div className="content">
                     {/* othercomponent */}

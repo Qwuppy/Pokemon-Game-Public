@@ -5,10 +5,10 @@ import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../../xxx/hooks";
 import { selectAuth } from "../../../entities/user/authSlice";
 import { selectedPokemons, setPokemons } from "../../../entities/pokemon/model/pokemonSlice";
-import GamePageHeaderComponent from "../gamePageHeader/gamePageHeader";
 import GamePageInventoryComponent from "../gamePageContent/gamePageInventory/Inventory";
 import GamePageShopComponent from "../gamePageContent/gamePageShop/gamePageShop";
 import GamePageOpenAndCloseContComponent from "../gamePageContent/gamePageOpenAndCloseCont/gamePageOpenAndCloseCont";
+import GamePageHeaderComponent from "../../../widgets/gamePageHeader/gamePageHeader";
 
 const autoSetOnRender = (localStorageData, slicerData) => {
 

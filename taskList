@@ -1,0 +1,40 @@
+1. Переделать аккорден в универсальный по типу
+
+<AccordionManager> -стейт, передаётся контекстом в аккордеон
+  <Accordion></Accordion>
+  <Accordion></Accordion>
+  <Accordion></Accordion>
+</AccordionManager>
+
+Что то я не понял как обьединить и стейт менеджер AccordionManager и самодостаточность... -_-
+
+
+2. FCD, форма в entity - сначала доделать форму (всё кроме кнопки отправки) - должно быть легко, но долго
+
+3. Убрать расчёт из хедера - средне
+
+export const tickThunk = createAsyncThunk(
+  "system/tick",
+  async (_, { dispatch, getState }) => {
+    const pokemons = getState().pokemonsSlice.pokemons
+
+    return { pokemons }; 
+  }
+);
+
+setInterval(() => {
+  dispatch(tickThunk())
+})
+
+export const moneySlice = createSlice({
+  name: "money",
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(tickThunk.fulfilled, (state, action) => {
+      if (action.payload?.pokemonCount !== undefined) {
+        state.coins += action.payload.pokemonCount * 2;
+      }
+    });
+  },
+});

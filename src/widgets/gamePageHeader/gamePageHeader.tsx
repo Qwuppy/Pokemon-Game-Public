@@ -1,13 +1,13 @@
-import type { RootState } from "../../../app/store"
 import { useDispatch } from "react-redux"
 import { useSelector } from "react-redux"
 import { useEffect, useRef } from "react"
-import { selectAuth } from "../../../entities/user/authSlice"
-import { autoIncrementByAmount } from "../../../entities/balance/counterSlice"
-import { useAppSelector } from "../../../xxx/hooks"
-import PokemonImg from '../../../shared/assets/pokemon.svg?react';
-import ClickerImg from '../../../shared/assets/clicker.svg?react';
-import CurrensyImg from '../../../shared/assets/currency.svg?react';
+import PokemonImg from '../../shared/assets/pokemon.svg?react'
+import ClickerImg from '../../shared/assets/clicker.svg?react';
+import CurrensyImg from '../../shared/assets/currency.svg?react';
+import { useAppSelector } from "../../xxx/hooks"
+import { selectAuth } from "../../entities/user/authSlice"
+import { autoIncrementByAmount } from "../../entities/balance/counterSlice"
+import type { RootState } from "../../app/store";
 
 const GamePageHeaderComponent = () => {
 

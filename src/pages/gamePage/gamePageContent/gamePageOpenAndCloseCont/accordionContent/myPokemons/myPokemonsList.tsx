@@ -1,7 +1,7 @@
 import { selectedPokemons } from "../../../../../../entities/pokemon/model/pokemonSlice"
+import { MyPokemonsComponent } from "../../../../../../widgets/myPokemonBlock/myPokemons";
 import { useAppSelector } from "../../../../../../xxx/hooks"
-import { MyPokemonsComponent } from "./myPokemons";
-
+import './myPokemonsList.css'
 
 export const MyPokemonsListComponent = () => {
     

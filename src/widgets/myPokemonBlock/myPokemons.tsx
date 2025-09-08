@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Settings from '../../../../../../shared/assets/setting.svg?react';
+import Settings from '../../shared/assets/setting.svg?react';
 import './myPokemons.css'
 import { PokemonWindowComponent } from "./modalWindow/pokemonModalWindow";
 

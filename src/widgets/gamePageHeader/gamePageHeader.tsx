@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react"
 import PokemonImg from '../../shared/assets/pokemon.svg?react'
 import ClickerImg from '../../shared/assets/clicker.svg?react';
 import CurrensyImg from '../../shared/assets/currency.svg?react';
-import { useAppSelector } from "../../xxx/hooks"
 import { selectAuth } from "../../entities/user/authSlice"
 import { autoIncrementByAmount } from "../../entities/balance/counterSlice"
 import type { RootState } from "../../app/store";
+import { useAppSelector } from "../../app/hooks";
 
 const GamePageHeaderComponent = () => {
 

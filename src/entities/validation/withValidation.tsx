@@ -3,7 +3,7 @@ import { selectAuth } from "../user/authSlice";
 import { useNavigate } from "react-router-dom";
 import { useRefreshTokenMutation } from "../user/authApi";
 import { setWeight } from "../balance/weightSlice";
-import { useAppDispatch, useAppSelector } from "../../xxx/hooks";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
 
 
 type AuthorizedGuardProps = {

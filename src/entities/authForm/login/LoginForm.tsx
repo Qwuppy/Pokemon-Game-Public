@@ -9,7 +9,7 @@ import { useLoginUserMutation } from '../../user/authApi';
 import { useAppDispatch } from '../../../app/hooks';
 import { useCreatePokemonFunc } from '../../pokemon/lib/createPokemon';
 import { setUser } from '../../user/authSlice';
-import { Input } from '../inputForForm/input';
+import { Input } from '../../../shared/input/input';
 
 
 

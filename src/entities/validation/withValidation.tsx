@@ -2,8 +2,8 @@ import { useEffect, type ReactNode } from "react";
 import { selectAuth } from "../user/authSlice";
 import { useNavigate } from "react-router-dom";
 import { useRefreshTokenMutation } from "../user/authApi";
-import { setWeight } from "../balance/weightSlice";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { setWeight } from "../balance/counterSlice";
 
 
 type AuthorizedGuardProps = {

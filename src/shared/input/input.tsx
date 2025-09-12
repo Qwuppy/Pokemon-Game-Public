@@ -1,5 +1,5 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
-import type { FormFields } from "../../../features/auth/register/RegistrationForm";
+import type { FormFields } from "../../entities/authForm/register/RegistrationForm";
 
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -9,6 +9,9 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 const InputComponent: React.FC<InputProps> = ({register, errors, fieldName, ...props}) => {
+
+    // если отделять оболочку от инпута, тогда надо подключать контекст или прокидывать пропсы дальше в компонент инпута
+
     return (
         <div className='inputBlock'>
             <div className='spanLine'>

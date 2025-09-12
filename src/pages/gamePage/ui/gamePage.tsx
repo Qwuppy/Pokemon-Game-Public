@@ -9,6 +9,8 @@ import GamePageShopComponent from "../gamePageContent/gamePageShop/gamePageShop"
 import GamePageOpenAndCloseContComponent from "../gamePageContent/gamePageOpenAndCloseCont/gamePageOpenAndCloseCont";
 import GamePageHeaderComponent from "../../../widgets/gamePageHeader/gamePageHeader";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
+import { createAsyncThunk } from "@reduxjs/toolkit";
+import { tickThunk } from "../../../entities/balance/counterSlice";
 
 const autoSetOnRender = (localStorageData, slicerData) => {
 
@@ -34,6 +36,12 @@ const GamePage = () => {
     useEffect(() => {
         if (name === null) {
             navigate('/*');
+        } else {
+            const interval = setInterval(() => {
+                dispatch(tickThunk())
+            }, 1000)
+
+            return () => clearInterval(interval);
         }
     }, []); 
     

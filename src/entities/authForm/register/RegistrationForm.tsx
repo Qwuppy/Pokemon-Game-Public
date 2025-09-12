@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useRegisterUserMutation } from '../../../entities/user/authApi';
 import { useAppDispatch } from '../../../app/hooks';
 import { setUser } from '../../../entities/user/authSlice';
-import { Input } from '../inputForForm/input';
+import { Input } from '../../../shared/input/input';
 
 const registrationSchema = z.object({
     login: z.string()

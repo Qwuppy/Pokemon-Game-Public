@@ -1,5 +1,3 @@
-import { LoginForm } from '../../../features/auth/login/LoginForm';
-import { RegistrationForm } from '../../../features/auth/register/RegistrationForm';
 import './AuthStyles.css'
 import { useState } from 'react';
 import "@fontsource/roboto"; 
@@ -7,6 +5,8 @@ import { Provider } from 'react-redux';
 import { store } from '../../../app/store';
 import PokemonImg from '../../../shared/assets/pokemon.svg?react';
 import ClickerImg from '../../../shared/assets/clicker.svg?react';
+import { LoginForm } from '../../../entities/authForm/login/LoginForm';
+import { RegistrationForm } from '../../../entities/authForm/register/RegistrationForm';
 
 export enum TabsType {
     Login = 'login',

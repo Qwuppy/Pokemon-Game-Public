@@ -3,14 +3,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import "@fontsource/roboto"; 
 import './../authForm.css'
-import { InputLoginComponent } from '../../../xxx/InputsFolder/InputLogin';
-import { InputPasswordComponent } from '../../../xxx/InputsFolder/InputPassword';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { useLoginUserMutation } from '../../../entities/user/authApi';
+import { useLoginUserMutation } from '../../user/authApi';
 import { useAppDispatch } from '../../../xxx/hooks';
-import { useCreatePokemonFunc } from '../../../entities/pokemon/lib/createPokemon';
-import { setUser } from '../../../entities/user/authSlice';
+import { useCreatePokemonFunc } from '../../pokemon/lib/createPokemon';
+import { setUser } from '../../user/authSlice';
+import { Input } from '../inputForForm/input';
 
 
 
@@ -47,7 +46,7 @@ export const LoginForm = () => {
         },
     ] = useLoginUserMutation();
     
-    const [userName, setUserName] = useState('');
+    const [userName, setUserName] = useState<string>('');
 
     const navigate = useNavigate();
 
@@ -55,7 +54,7 @@ export const LoginForm = () => {
 
     const { create } = useCreatePokemonFunc(userName);
 
-    const handleLogin = async (userName: any, password: any) => {
+    const handleLogin = async (userName: string, password: string) => {
         localStorage.clear();
         const response = await loginUser({ 
             companyName: `${userName}Company`,
@@ -136,8 +135,8 @@ export const LoginForm = () => {
     return (
         <div className='loginForm'>
             <form className="authForm" onSubmit={handleSubmit(onSubmit)}>
-                <InputLoginComponent register={register} errors={errors}/>
-                <InputPasswordComponent register={register} errors={errors}/>
+                <Input.Login register={register} errors={errors} />
+                <Input.Password register={register} errors={errors} />
                 <button type="submit" className='submit'>Sign In</button>
             </form>
         </div>

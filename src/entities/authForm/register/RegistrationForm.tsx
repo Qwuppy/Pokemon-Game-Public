@@ -1,13 +1,11 @@
 import {useForm, type SubmitHandler} from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { InputLoginComponent } from '../../../xxx/InputsFolder/InputLogin'
-import { InputPasswordComponent } from '../../../xxx/InputsFolder/InputPassword';
-import { InputConfirmPasswordComponent } from '../../../xxx/InputsFolder/InputConfirmPassword';
 import { useNavigate } from 'react-router-dom';
 import { useRegisterUserMutation } from '../../../entities/user/authApi';
 import { useAppDispatch } from '../../../xxx/hooks';
 import { setUser } from '../../../entities/user/authSlice';
+import { Input } from '../inputForForm/input';
 
 const registrationSchema = z.object({
     login: z.string()
@@ -100,9 +98,9 @@ export const RegistrationForm = () => {
     return (
         <div className='registrationForm'>
             <form className="authForm" onSubmit={handleSubmit(onSubmit)}>
-                <InputLoginComponent register={register} errors={errors}/>
-                <InputPasswordComponent register={register} errors={errors}/>
-                <InputConfirmPasswordComponent register={register} errors={errors}/>
+                <Input.Login register={register} errors={errors} />
+                <Input.Password register={register} errors={errors} />
+                <Input.ConfirmPassword register={register} errors={errors} />
                 <button type="submit" className='submit'>Sign in</button>
             </form>
         </div>

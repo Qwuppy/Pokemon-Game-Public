@@ -1,10 +1,10 @@
 
 import { decrementByAmount } from "../../../../entities/balance/counterSlice";
-import { useAppDispatch } from "../../../../xxx/hooks";
 import "./GamePageShopStyles.css"
 import BerryFirstLevel from '../../../../shared/assets/berryFirstLevel.svg?react';
 import PokeballFirstLevel from '../../../../shared/assets/pokeballFirstLevel.svg?react';
 import PokeballSecondLevel from '../../../../shared/assets/pokeballFirstLevel.svg?react';
+import { useAppDispatch } from "../../../../app/hooks";
 
 
 const GamePageShopComponent = () => {

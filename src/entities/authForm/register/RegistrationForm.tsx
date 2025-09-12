@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useNavigate } from 'react-router-dom';
 import { useRegisterUserMutation } from '../../../entities/user/authApi';
-import { useAppDispatch } from '../../../xxx/hooks';
+import { useAppDispatch } from '../../../app/hooks';
 import { setUser } from '../../../entities/user/authSlice';
 import { Input } from '../inputForForm/input';
 

@@ -1,9 +1,9 @@
 import { useEffect, type ReactNode } from "react";
-import { selectAuth } from "../entities/user/authSlice";
+import { selectAuth } from "../user/authSlice";
 import { useNavigate } from "react-router-dom";
-import { useRefreshTokenMutation } from "../entities/user/authApi";
-import { setWeight } from "../entities/balance/weightSlice";
-import { useAppDispatch, useAppSelector } from "./hooks";
+import { useRefreshTokenMutation } from "../user/authApi";
+import { setWeight } from "../balance/weightSlice";
+import { useAppDispatch, useAppSelector } from "../../xxx/hooks";
 
 
 type AuthorizedGuardProps = {

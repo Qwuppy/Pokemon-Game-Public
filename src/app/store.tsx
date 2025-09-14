@@ -1,10 +1,16 @@
+import { setupListeners } from '@reduxjs/toolkit/query';
 import { configureStore } from "@reduxjs/toolkit";
-import { authApi } from "../entities/user/authApi";
-import { pokemonApi } from "../entities/pokemon/api/pokemonApi";
-import { setupListeners } from "@reduxjs/toolkit/query/react";
-import counterReducer from '../entities/balance/counterSlice'
-import authReducer from '../entities/user/authSlice'
-import pokemonReducer from '../entities/pokemon/model/pokemonSlice'
+
+// api
+import { authApi } from '@entities/user/api/authApi';
+import { pokemonApi } from '@entities/pokemon/api/pokemonApi';
+
+// reducers
+import counterReducer from '@entities/balance/counterSlice'
+import authReducer from '@entities/user/model/authSlice'
+import pokemonReducer from '@entities/pokemon/model/pokemonSlice'
+
+
 
 export const store = configureStore({
     reducer: {

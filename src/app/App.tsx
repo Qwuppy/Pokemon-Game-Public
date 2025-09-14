@@ -1,6 +1,7 @@
-import { RouterProvider } from "react-router-dom";
-import { Providers } from "./providers/providers";
-import router from "./routers/router";
+import { RouterProvider } from "react-router-dom"
+import router from "./routers/AppRouter"
+import { Providers } from "./providers/AppProviders"
+
 
 function App() {
 

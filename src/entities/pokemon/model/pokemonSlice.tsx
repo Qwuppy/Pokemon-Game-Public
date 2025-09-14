@@ -1,5 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from './store';
+import type { RootState } from '@/app/store';
+
 
 interface PokemonData {
     id: number | null,

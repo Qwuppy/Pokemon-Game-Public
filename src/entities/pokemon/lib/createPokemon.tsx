@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAppDispatch } from "@/app/hooks";
 import { useGetPokemonQuery } from "../api/pokemonApi";
 import { setPokemons } from "../model/pokemonSlice";
-import { useAppDispatch } from "../../../app/hooks";
-import { setWeight } from "../../balance/counterSlice";
+import { setWeight } from "@/entities/balance/counterSlice";
+
 
 const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
 

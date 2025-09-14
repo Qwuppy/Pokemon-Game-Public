@@ -1,16 +1,16 @@
+import { useNavigate } from "react-router-dom";
 import "./GamePageStyles.css"
 import "@fontsource/inter";
-import { useNavigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { selectAuth } from "@/entities/user/model/authSlice";
+import { selectedPokemons, setPokemons } from "@/entities/pokemon/model/pokemonSlice";
 import { useEffect } from "react";
-import { selectAuth } from "../../../entities/user/authSlice";
-import { selectedPokemons, setPokemons } from "../../../entities/pokemon/model/pokemonSlice";
-import GamePageInventoryComponent from "../gamePageContent/gamePageInventory/Inventory";
-import GamePageShopComponent from "../gamePageContent/gamePageShop/gamePageShop";
-import GamePageOpenAndCloseContComponent from "../gamePageContent/gamePageOpenAndCloseCont/gamePageOpenAndCloseCont";
-import GamePageHeaderComponent from "../../../widgets/gamePageHeader/gamePageHeader";
-import { useAppDispatch, useAppSelector } from "../../../app/hooks";
-import { createAsyncThunk } from "@reduxjs/toolkit";
-import { tickThunk } from "../../../entities/balance/counterSlice";
+import { tickThunk } from "@/entities/balance/counterSlice";
+import GamePageHeaderComponent from "@/widgets/gamePageHeader/GamePageHeader";
+import GamePageInventoryComponent from "@/widgets/inventory(empty_now)/Inventory";
+import GamePageOpenAndCloseContComponent from "@/widgets/accordion/Accordion";
+import GamePageShopComponent from "@/features/shop/Shop";
+
 
 const autoSetOnRender = (localStorageData, slicerData) => {
 

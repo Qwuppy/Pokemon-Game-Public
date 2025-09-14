@@ -1,8 +1,8 @@
 import { useSelector } from "react-redux"
-import PokemonImg from '../../shared/assets/pokemon.svg?react'
-import ClickerImg from '../../shared/assets/clicker.svg?react';
-import CurrensyImg from '../../shared/assets/currency.svg?react';
-import type { RootState } from "../../app/store";
+import PokemonImg from '@shared/assets/pokemon.svg?react'
+import ClickerImg from '@shared/assets/clicker.svg?react';
+import CurrensyImg from '@shared/assets/currency.svg?react';
+import type { RootState } from "@app/store";
 
 const GamePageHeaderComponent = () => {
 

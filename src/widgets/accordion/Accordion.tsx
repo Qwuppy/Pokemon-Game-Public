@@ -1,7 +1,8 @@
-import { GardenComponent } from "./accordionContent/garden/garden"
-import { HuntComponent } from "./accordionContent/hunt/hunt"
-import { MyPokemonsListComponent } from "./accordionContent/myPokemons/myPokemonsList"
-import { Accordion } from "./gamePageAccordion/gamePageAccordion"
+import { GardenComponent } from "../garden/Garden"
+import { HuntComponent } from "../hunt/Hunt"
+import { MyPokemonsListComponent } from "../myPokemonsList/PokemonsList"
+import { Accordion } from "./accordionContent/Accordion"
+import { AccordionManager } from "./accordionContent/AccordionManager"
 
 
 

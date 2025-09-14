@@ -1,8 +1,7 @@
-import { GardenComponent } from "../garden/Garden"
-import { HuntComponent } from "../hunt/Hunt"
-import { MyPokemonsListComponent } from "../myPokemonsList/PokemonsList"
-import { Accordion } from "./gamePageAccordion/GamePageAccordion"
-
+import { GardenComponent } from "./accordionContent/garden/garden"
+import { HuntComponent } from "./accordionContent/hunt/hunt"
+import { MyPokemonsListComponent } from "./accordionContent/myPokemons/myPokemonsList"
+import { Accordion } from "./gamePageAccordion/gamePageAccordion"
 
 
 
@@ -12,15 +11,17 @@ const GamePageOpenAndCloseContComponent = () => {
     return (
         <>
             <div className="container openclosecont">
-                <Accordion title={'My Pokemons'}>
-                    <MyPokemonsListComponent />
-                </Accordion>
-                <Accordion title={'Garden'}>
-                    <GardenComponent />
-                </Accordion>
-                <Accordion title={'Hunt'}>
-                    <HuntComponent />
-                </Accordion>
+                <AccordionManager>
+                    <Accordion title='My Pokemons'>
+                        <MyPokemonsListComponent />
+                    </Accordion>
+                    <Accordion title='Garden'>
+                        <GardenComponent />
+                    </Accordion>
+                    <Accordion title='Hunt'>
+                        <HuntComponent />
+                    </Accordion>
+                </AccordionManager>
             </div>
         </>
     )

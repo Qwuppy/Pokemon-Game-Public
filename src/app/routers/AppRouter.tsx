@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
-import GamePage from "@/pages/gamePage/ui/GamePage";
-import AuthPage from "@/pages/authPage/ui/AuthPage";
 import AuthorizedGuard from "@/entities/user/lib/validation/withValidation";
+import AuthPage from "@pages/authPage/ui/authPage";
+import GamePage from "@pages/gamePage/ui/gamePage";
 
 const router = createBrowserRouter([
     {

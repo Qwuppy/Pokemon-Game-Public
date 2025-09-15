@@ -4,6 +4,7 @@ import { useAppDispatch } from "@/app/hooks";
 import { useGetPokemonQuery } from "../api/pokemonApi";
 import { setPokemons } from "../model/pokemonSlice";
 import { setWeight } from "@/entities/balance/counterSlice";
+import { setUser } from "@/entities/user/model/authSlice";
 
 
 const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
@@ -67,20 +68,24 @@ export const useCreatePokemonFunc = (userName: string) => {
     useEffect(() => {
         if (response.isSuccess) {
             const pokemonData = {name: response.data.forms[0].name, imgUrl: response.data.sprites.front_default}
-            dispatch(setPokemons([{
-                name: pokemonData.name,
-                nickName: pokemonData.name,
-                imgUrl: pokemonData.imgUrl,
-                weight: 1,
-            }]))
 
             setPokemonDataToLocalStorage(userName, pokemonData);
 
             dispatch(setWeight(`${userName}`));
 
             if (needNavigate == true) {
-                
+                dispatch(setUser({
+                    name: userName,
+                    // token: token
+                }))
                 navigate('/GamePage', {replace:false});
+            } else {
+                dispatch(setPokemons([{
+                    name: pokemonData.name,
+                    nickName: pokemonData.name,
+                    imgUrl: pokemonData.imgUrl,
+                    weight: 1,
+                }]))
             }
         }
     }, [response.isSuccess])

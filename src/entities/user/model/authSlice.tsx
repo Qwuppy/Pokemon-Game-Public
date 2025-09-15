@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '@app/store';
+import type { RootState } from '@app/store-types';
 
 export interface AuthState {
     name: string | null;
@@ -19,7 +19,7 @@ export const authSlice = createSlice({
             state, 
             action: PayloadAction<{
                 name: string; 
-                token: string
+                // token: string
             }>
         ) => {
             localStorage.setItem("activeUser", JSON.stringify(action.payload.name));

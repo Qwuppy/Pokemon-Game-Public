@@ -68,10 +68,6 @@ export const LoginForm = () => {
 
         } else {
 
-            dispatch(setUser({
-                name: userName,
-                token: response
-            }))
             setUserName(userName);
             try {
 
@@ -90,9 +86,15 @@ export const LoginForm = () => {
                             pokemons: null
                         }))
                         await create(true);
+                    } else {
+                        dispatch(setUser({
+                            name: userName,
+                            // token: response
+                        }))
+                        navigate('/GamePage', {replace:false});
+
                     }
 
-                    navigate('/GamePage', {replace:false});
 
                 } else {
                     localStorage.setItem(userName, JSON.stringify({

@@ -1,5 +1,5 @@
+import type { RootState } from '@app/store-types';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
-import type { RootState } from '@/app/store';
 
 
 interface PokemonData {
@@ -42,12 +42,12 @@ export const pokemonSlice = createSlice({
             state, 
             action: PayloadAction<Omit<PokemonData, 'id'>[]>
         ) => {
-            const pokemons = action.payload;
 
+            const pokemons = action.payload;
+            
             const lastId = state.pokemons.length 
                 ? Math.max(...state.pokemons.map(p => p.id ?? 0)) 
                 : 0;
-
 
             const newPokemons: PokemonData[] = pokemons.map((p, i) => ({
                 ...p,

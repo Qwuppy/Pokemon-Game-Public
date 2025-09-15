@@ -10,6 +10,9 @@ import counterReducer from '@entities/balance/counterSlice'
 import authReducer from '@entities/user/model/authSlice'
 import pokemonReducer from '@entities/pokemon/model/pokemonSlice'
 
+// middleware
+import { middlewareCastom } from './middleware/middleware';
+
 
 
 export const store = configureStore({
@@ -20,9 +23,12 @@ export const store = configureStore({
         [authApi.reducerPath] : authApi.reducer,
         [pokemonApi.reducerPath] : pokemonApi.reducer,
     },
-    middleware: (getDefaultMiddleware)  => getDefaultMiddleware().concat([authApi.middleware, pokemonApi.middleware])
+    middleware: (getDefaultMiddleware)  => getDefaultMiddleware().concat([
+        authApi.middleware, 
+        pokemonApi.middleware,
+        middlewareCastom
+    ])
 });
 
 export type AppDispatch = typeof store.dispatch
-export type RootState = ReturnType<typeof store.getState>
 setupListeners(store.dispatch);

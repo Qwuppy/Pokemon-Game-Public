@@ -1,7 +1,8 @@
-import type { Middleware } from "@reduxjs/toolkit";
+import { createListenerMiddleware, type Middleware } from "@reduxjs/toolkit";
 import { tickThunk } from "@/entities/balance/counterSlice";
 import { setPokemons } from "@/entities/pokemon/model/pokemonSlice";
 import type { RootState } from "../store-types";
+import { setUser } from "@/entities/user/model/authSlice";
 
 
 const getPokemonDataByUserName = (userName: string | null) => {
@@ -17,23 +18,17 @@ const getPokemonDataByUserName = (userName: string | null) => {
 
 }
 
-let interval: NodeJS.Timeout | null = null;
+const listenerMiddleware = createListenerMiddleware<RootState>()
 
-export const middlewareCastom: Middleware<{}, RootState> = 
-    (store) => (next) => (action: unknown) => {
+listenerMiddleware.startListening({
+    actionCreator: setUser,
+    effect: async (action, listener) => {
+        const { name: userName, token } = action.payload
 
-    const typedAction = action as { type: string }
-    const state = store.getState()
-
-    if (typedAction.type === 'auth/setUser') {
-        
-        const { payload } = action as { type: string; payload: { name: string; token: string }}
-        const userName = payload.name;  
         const pokemonArray = getPokemonDataByUserName(userName);
-        console.log(pokemonArray);
 
         if (pokemonArray.length > 0) {
-            store.dispatch(setPokemons(pokemonArray.map(pokemon => ({
+            listener.dispatch(setPokemons(pokemonArray.map(pokemon => ({
                 name: pokemon.name,
                 nickName: pokemon.name,
                 imgUrl: pokemon.imgUrl,
@@ -41,12 +36,16 @@ export const middlewareCastom: Middleware<{}, RootState> =
             }))))
         }
 
-        if (!interval) {
-            interval = setInterval(() => {
-                store.dispatch(tickThunk() as any)
-            }, 1000)
-        } 
-    } 
+        listener.cancelActiveListeners();
 
-    return next(action);
-}
+        await listener.delay(1000)
+        while(true) {
+            listener.dispatch(tickThunk());
+            await listener.delay(1000);
+        }
+
+
+    }
+})
+
+export const middlewareCastom = listenerMiddleware.middleware

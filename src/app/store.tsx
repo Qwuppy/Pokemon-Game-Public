@@ -23,11 +23,13 @@ export const store = configureStore({
         [authApi.reducerPath] : authApi.reducer,
         [pokemonApi.reducerPath] : pokemonApi.reducer,
     },
-    middleware: (getDefaultMiddleware)  => getDefaultMiddleware().concat([
-        authApi.middleware, 
-        pokemonApi.middleware,
-        middlewareCastom
-    ])
+    middleware: (getDefaultMiddleware)  => 
+        getDefaultMiddleware()
+            .prepend(middlewareCastom)
+            .concat([
+                authApi.middleware, 
+                pokemonApi.middleware,
+            ]),
 });
 
 export type AppDispatch = typeof store.dispatch

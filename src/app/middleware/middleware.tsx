@@ -1,6 +1,6 @@
-import { createListenerMiddleware, type Middleware } from "@reduxjs/toolkit";
+import { createListenerMiddleware } from "@reduxjs/toolkit";
 import { tickThunk } from "@/entities/balance/counterSlice";
-import { setPokemons } from "@/entities/pokemon/model/pokemonSlice";
+import { setPokemons, type PokemonData } from "@/entities/pokemon/model/pokemonSlice";
 import type { RootState } from "../store-types";
 import { setUser } from "@/entities/user/model/authSlice";
 
@@ -23,12 +23,12 @@ const listenerMiddleware = createListenerMiddleware<RootState>()
 listenerMiddleware.startListening({
     actionCreator: setUser,
     effect: async (action, listener) => {
-        const { name: userName, token } = action.payload
+        const { name: userName } = action.payload
 
         const pokemonArray = getPokemonDataByUserName(userName);
 
         if (pokemonArray.length > 0) {
-            listener.dispatch(setPokemons(pokemonArray.map(pokemon => ({
+            listener.dispatch(setPokemons(pokemonArray.map((pokemon: PokemonData) => ({
                 name: pokemon.name,
                 nickName: pokemon.name,
                 imgUrl: pokemon.imgUrl,

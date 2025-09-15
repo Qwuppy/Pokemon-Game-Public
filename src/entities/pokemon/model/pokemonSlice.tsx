@@ -2,7 +2,7 @@ import type { RootState } from '@app/store-types';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 
-interface PokemonData {
+export interface PokemonData {
     id: number | null,
     name: string | null,
     imgUrl: string | null,

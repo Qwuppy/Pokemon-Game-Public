@@ -13,7 +13,7 @@ const getPokemonDataByUserName = (userName: string | null) => {
         localStorage.getItem(userName || '') 
         || ''
     )
-
+    console.log(userData);
     return (userData.pokemons)
 
 }
@@ -23,8 +23,11 @@ const listenerMiddleware = createListenerMiddleware<RootState>()
 listenerMiddleware.startListening({
     actionCreator: setUser,
     effect: async (action, listener) => {
-        const { name: userName } = action.payload
 
+        await listener.delay(0);
+
+        const { name: userName } = action.payload
+        console.log(userName);
         const pokemonArray = getPokemonDataByUserName(userName);
 
         if (pokemonArray.length > 0) {

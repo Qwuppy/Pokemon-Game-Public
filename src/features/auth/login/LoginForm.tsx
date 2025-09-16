@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {useForm, type SubmitHandler} from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -7,9 +6,10 @@ import "@fontsource/roboto";
 import './../authForm.css'
 import { useAppDispatch } from '@app/hooks';
 import { useLoginUserMutation } from '@entities/user/api/authApi';
-import { useCreatePokemonFunc } from '@entities/pokemon/lib/createPokemon';
 import { setUser } from '@entities/user/model/authSlice';
 import { Input } from '@shared/ui/input/Input';
+import { useCreatePokemonFunc } from '@/entities/pokemon/lib/createPokemon';
+import { replace, useNavigate } from 'react-router-dom';
 
 
 const loginSchema = z.object({
@@ -47,11 +47,10 @@ export const LoginForm = () => {
     
     const [userName, setUserName] = useState<string>('');
 
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
-    const dispatch = useAppDispatch();
-
-    const { create } = useCreatePokemonFunc(userName);
+    const {create} = useCreatePokemonFunc(userName);
 
     const handleLogin = async (userName: string, password: string) => {
         localStorage.clear();
@@ -73,6 +72,7 @@ export const LoginForm = () => {
 
                 const user = JSON.parse(localStorage.getItem(userName) || '');
 
+                console.log(user.pokemons[0]);
                 // если код начал выполняться, значит пользователь есть, требуется проверка наличие раздела pokemons
 
                 if (("pokemons" in user) === true) {
@@ -83,15 +83,19 @@ export const LoginForm = () => {
                     if (user.pokemons[0] === null) {
                         localStorage.setItem(userName, JSON.stringify({
                             token: response,
-                            pokemons: null
+                            pokemons: null,
                         }))
-                        await create(true);
-                    } else {
+                        await create();
                         dispatch(setUser({
-                            name: userName,
-                            // token: response
+                            name: userName
                         }))
-                        navigate('/GamePage', {replace:false});
+                        navigate('/GamePage', {replace: false});
+                    } else {
+
+                        dispatch(setUser({
+                            name: userName
+                        }))
+                        navigate('/GamePage', {replace: false});
 
                     }
 
@@ -101,7 +105,11 @@ export const LoginForm = () => {
                         token: response,
                         pokemons: null
                     }))
-                    await create(true);
+                    await create();
+                    dispatch(setUser({
+                        name: userName
+                    }))
+                    navigate('/GamePage', {replace: false});
                     // если раздела pokemons нет, то засетить пустой массив и создать покемона
                 }
                 
@@ -113,7 +121,12 @@ export const LoginForm = () => {
                     token: response,
                     pokemons: null
                 }))
-                await create(true);
+
+                await create();
+                dispatch(setUser({
+                    name: userName
+                }))
+                navigate('/GamePage', {replace: false});
 
             }
         }

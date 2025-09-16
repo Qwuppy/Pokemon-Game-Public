@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit"
+import { getDataFromLocalStorage } from "../localstorage/getLocalstorage"
 
 
 export interface CounterState {
@@ -30,11 +31,15 @@ export const counterSlice = createSlice({
             state.balance -= action.payload
         },
         setWeight: (state, userName: PayloadAction<string>) => {
-            const userData = JSON.parse(localStorage.getItem(userName.payload || '') || '');
+            const userData = getDataFromLocalStorage(userName.payload);
             const userPokemonsArray = userData.pokemons;
             let summaryWeight = userPokemonsArray.reduce((sum: number, pokemon: any) => sum + pokemon.weight, 0)
             state.weight = summaryWeight;
-        }
+        },
+        setBalance: (state, userName: PayloadAction<string>) => {
+            const userData = getDataFromLocalStorage(userName.payload);
+            state.balance = userData.balance;
+        },
     },
     extraReducers: (builder) => {
         builder.addCase(tickThunk.fulfilled, (state, action) => {
@@ -45,7 +50,7 @@ export const counterSlice = createSlice({
     },
 })
 
-export const { incrementByAmount, decrementByAmount, setWeight } = counterSlice.actions
+export const { incrementByAmount, decrementByAmount, setWeight, setBalance } = counterSlice.actions
 
 export default counterSlice.reducer
 

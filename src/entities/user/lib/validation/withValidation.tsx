@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { useAppSelector } from "@/app/hooks";
 import { useEffect, type ReactNode } from "react";
 import { selectAuth } from "../../model/authSlice";
 import { useRefreshTokenMutation } from "../../api/authApi";
-import { setWeight } from "@/entities/balance/counterSlice";
+import { setDataToLocalStorage } from "@/entities/localstorage/setLocalStorage";
 
 
 
@@ -15,11 +15,9 @@ type AuthorizedGuardProps = {
 const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
 
         const {name} = useAppSelector(selectAuth);
-        const navigate = useNavigate();
-        const dispatch = useAppDispatch();
+        const stringName = name as string;
 
-        const userData = JSON.parse(localStorage.getItem(name || '') || '');
-        const userPokemons = userData.pokemons
+        const navigate = useNavigate();
 
         const [refreshToken] = useRefreshTokenMutation();
 
@@ -28,10 +26,12 @@ const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
                 try {
 
                     const response = await refreshToken().unwrap();
-                    localStorage.setItem(name, JSON.stringify({
+                    setDataToLocalStorage({
+                        userName: stringName,
                         token: response.access_token,
-                        pokemons: userPokemons
-                    }))
+                        pokemons: null,
+                        balance: null
+                    })
 
                 } catch (error) {
 
@@ -42,7 +42,6 @@ const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
 
             }
             handleRefresh();
-            dispatch(setWeight(`${name}`));
         }, [navigate])
 
 

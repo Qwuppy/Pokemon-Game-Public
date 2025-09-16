@@ -9,7 +9,8 @@ import { useLoginUserMutation } from '@entities/user/api/authApi';
 import { setUser } from '@entities/user/model/authSlice';
 import { Input } from '@shared/ui/input/Input';
 import { useCreatePokemonFunc } from '@/entities/pokemon/lib/createPokemon';
-import { replace, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { setDataToLocalStorage } from '@/entities/localstorage/setLocalStorage';
 
 
 const loginSchema = z.object({
@@ -53,7 +54,7 @@ export const LoginForm = () => {
     const {create} = useCreatePokemonFunc(userName);
 
     const handleLogin = async (userName: string, password: string) => {
-        localStorage.clear();
+        // localStorage.clear();
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
@@ -72,7 +73,6 @@ export const LoginForm = () => {
 
                 const user = JSON.parse(localStorage.getItem(userName) || '');
 
-                console.log(user.pokemons[0]);
                 // если код начал выполняться, значит пользователь есть, требуется проверка наличие раздела pokemons
 
                 if (("pokemons" in user) === true) {
@@ -80,11 +80,13 @@ export const LoginForm = () => {
                     //если раздел pokemons есть, то проверить на то пустой ли первый pokemons
                     //если да, то засетить пустой массив и создать покемона
 
-                    if (user.pokemons[0] === null) {
-                        localStorage.setItem(userName, JSON.stringify({
-                            token: response,
+                    if (user.pokemons[0]?.name === null) {
+                        setDataToLocalStorage({
+                            userName: userName,
+                            token: response.access_token,
                             pokemons: null,
-                        }))
+                            balance: null
+                        })
                         await create();
                         dispatch(setUser({
                             name: userName
@@ -101,10 +103,12 @@ export const LoginForm = () => {
 
 
                 } else {
-                    localStorage.setItem(userName, JSON.stringify({
-                        token: response,
-                        pokemons: null
-                    }))
+                    setDataToLocalStorage({
+                        userName: userName,
+                        token: response.access_token,
+                        pokemons: null,
+                        balance: null
+                    })
                     await create();
                     dispatch(setUser({
                         name: userName
@@ -119,7 +123,8 @@ export const LoginForm = () => {
                 // ошибка = пользователя нет, требуется создание
                 localStorage.setItem(userName, JSON.stringify({
                     token: response,
-                    pokemons: null
+                    pokemons: null,
+                    balance: 0
                 }))
 
                 await create();

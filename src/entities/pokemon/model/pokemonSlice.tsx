@@ -42,7 +42,6 @@ export const pokemonSlice = createSlice({
             state, 
             action: PayloadAction<Omit<PokemonData, 'id'>[]>
         ) => {
-
             const pokemons = action.payload;
             
             const lastId = state.pokemons.length 

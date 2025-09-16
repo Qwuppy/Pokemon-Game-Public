@@ -3,17 +3,18 @@ import { useAppDispatch } from "@/app/hooks";
 import { useGetPokemonQuery } from "../api/pokemonApi";
 import { setPokemons } from "../model/pokemonSlice";
 import { setWeight } from "@/entities/balance/counterSlice";
+import { getDataFromLocalStorage } from "@/entities/localstorage/getLocalstorage";
+import { setDataToLocalStorage } from "@/entities/localstorage/setLocalStorage";
 
 
 const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
 
-    const userData = JSON.parse(localStorage.getItem(userName || '') || '');
-    const userToken = userData.token.access_token
-    const userPokemonsArray = userData.pokemons
+    const userLocalData = getDataFromLocalStorage(userName);
 
-    if (userPokemonsArray == null) {
-        localStorage.setItem(userName, JSON.stringify({
-            token: userToken,
+    if (userLocalData.pokemons == null) {
+        setDataToLocalStorage({
+            userName: userName,
+            token: null,
             pokemons: [
                 {
                     pokemonLocalId: 0,
@@ -22,22 +23,24 @@ const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
                     imgUrl: pokemonData.imgUrl,
                     weight: 1,
                 }
-            ]
-        }))
+            ],
+            balance: null
+        })
     } else {
-        const localStoragePokemonsDataLength = userPokemonsArray.length
-        const pokemonDataToSet = [...userPokemonsArray, ...[{
-            pokemonLocalId: localStoragePokemonsDataLength,
+        const pokemonDataToSet = [...userLocalData.pokemons, ...[{
+            pokemonLocalId: userLocalData.pokemons.length,
             name: pokemonData.name,
             nickName: pokemonData.name,
             imgUrl: pokemonData.imgUrl,
             weight: 1,
         }]]
 
-        localStorage.setItem(userName, JSON.stringify({
-            token: userToken,
-            pokemons: pokemonDataToSet
-        }))
+        setDataToLocalStorage({
+            userName: userName,
+            token: null,
+            pokemons: pokemonDataToSet,
+            balance: null
+        })
 
     }
 
@@ -62,6 +65,7 @@ export const useCreatePokemonFunc = (userName: string) => {
     }
   
     useEffect(() => {
+
         if (response.isSuccess) {
             const pokemonData = {
             name: response.data.forms[0].name,
@@ -77,8 +81,6 @@ export const useCreatePokemonFunc = (userName: string) => {
                 imgUrl: pokemonData.imgUrl,
                 weight: 1,
             }]));
-    
-            console.log(localStorage.getItem(userName));
     
             if (resolveRef.current) {
                 resolveRef.current();

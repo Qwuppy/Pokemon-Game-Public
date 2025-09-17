@@ -1,6 +1,6 @@
 import { createListenerMiddleware } from "@reduxjs/toolkit";
 import { setBalance, setWeight, tickThunk } from "@/entities/balance/counterSlice";
-import { setPokemons, type PokemonData } from "@/entities/pokemon/model/pokemonSlice";
+import { renderPokemons, type PokemonData } from "@/entities/pokemon/model/pokemonSlice";
 import type { RootState } from "../store-types";
 import { setUser } from "@/entities/user/model/authSlice";
 import { getDataFromLocalStorage } from "@/entities/localstorage/getLocalstorage";
@@ -29,7 +29,7 @@ listenerMiddleware.startListening({
         const pokemonArray = getPokemonDataByUserName(userName);
 
         if (pokemonArray.length > 0) {
-            listener.dispatch(setPokemons(pokemonArray.map((pokemon: PokemonData) => ({
+            listener.dispatch(renderPokemons(pokemonArray.map((pokemon: PokemonData) => ({
                 name: pokemon.name,
                 nickName: pokemon.name,
                 imgUrl: pokemon.imgUrl,

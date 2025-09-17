@@ -62,6 +62,21 @@ export const pokemonSlice = createSlice({
                 state.pokemons = [...state.pokemons, ...newPokemons]
             }
         },
+        renderPokemons: (
+            state, 
+            action: PayloadAction<Omit<PokemonData, 'id'>[]>
+        ) => {
+
+            const pokemons = action.payload;
+
+            const newPokemons: PokemonData[] = pokemons.map((p, i) => ({
+                ...p,
+                id: i
+            }));
+
+            state.pokemons = newPokemons
+            
+        },
         changePokemonNickName: (
             state,
             action: PayloadAction<ChangePokemonNickNamePayload>
@@ -77,7 +92,7 @@ export const pokemonSlice = createSlice({
 
 export const selectedPokemons = (state: RootState) => state.pokemons;
 
-export const { setPokemons, changePokemonNickName } = pokemonSlice.actions;
+export const { setPokemons, changePokemonNickName, renderPokemons } = pokemonSlice.actions;
 
 export default pokemonSlice.reducer;
 

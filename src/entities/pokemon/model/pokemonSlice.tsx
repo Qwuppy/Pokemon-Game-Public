@@ -61,6 +61,7 @@ export const pokemonSlice = createSlice({
             } else {
                 state.pokemons = [...state.pokemons, ...newPokemons]
             }
+            console.log(state.pokemons);
         },
         renderPokemons: (
             state, 
@@ -75,7 +76,8 @@ export const pokemonSlice = createSlice({
             }));
 
             state.pokemons = newPokemons
-            
+            console.log(state.pokemons);
+
         },
         changePokemonNickName: (
             state,
@@ -95,25 +97,3 @@ export const selectedPokemons = (state: RootState) => state.pokemons;
 export const { setPokemons, changePokemonNickName, renderPokemons } = pokemonSlice.actions;
 
 export default pokemonSlice.reducer;
-
-// reducers: {
-//     setPokemons: (state, action: PayloadAction<PokemonData[]>) => {
-//       // Находим максимальный id среди уже существующих
-//       const lastId = state.pokemons.length
-//         ? Math.max(...state.pokemons.map(p => p.id ?? 0))
-//         : 0;
-  
-//       // Формируем новых покемонов с уникальными id
-//       const newPokemons = action.payload.map((p, i) => ({
-//         ...p,
-//         id: lastId + i + 1, // Присваиваем id начиная с lastId+1
-//       }));
-  
-//       if (state.pokemons[0]?.id == null) {
-//         state.pokemons = newPokemons;
-//       } else {
-//         state.pokemons = [...state.pokemons, ...newPokemons];
-//       }
-//     },
-//   }
-  

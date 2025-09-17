@@ -9,6 +9,7 @@ import { pokemonApi } from '@entities/pokemon/api/pokemonApi';
 import counterReducer from '@entities/balance/counterSlice'
 import authReducer from '@entities/user/model/authSlice'
 import pokemonReducer from '@entities/pokemon/model/pokemonSlice'
+import itemReducer from '@entities/items/model/itemSlice'
 
 // middleware
 import { middlewareCastom } from './middleware/middleware';
@@ -20,6 +21,7 @@ export const store = configureStore({
         auth: authReducer,
         counter: counterReducer,
         pokemons: pokemonReducer,
+        items: itemReducer,
         [authApi.reducerPath] : authApi.reducer,
         [pokemonApi.reducerPath] : pokemonApi.reducer,
     },

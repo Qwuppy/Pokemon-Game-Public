@@ -4,12 +4,29 @@ import { decrementByAmount } from "@/entities/balance/counterSlice";
 import BerryFirstLevel from '@shared/assets/berryFirstLevel.svg?react';
 import PokeballFirstLevel from '@shared/assets/pokeballFirstLevel.svg?react';
 import PokeballSecondLevel from '@shared/assets/pokeballFirstLevel.svg?react';
+import { setItem, type ItemNames } from "@/entities/items/model/itemSlice";
 
+
+
+const shop = {
+    BerryFirstLevel: { price: 1000, name: 'BerryFirstLevel'},
+    PokeballFirstLevel: { price: 5000, name: 'PokeballFirstLevel'},
+    PokeballSecondLevel: { price: 10000, name: 'PokeballSecondLevel'}
+} as const;
+
+type Shop = typeof shop;
+type ShopKey = keyof Shop;
 
 const GamePageShopComponent = () => {
 
     const dispatch = useAppDispatch();
     
+    const handleBuy = (itemKey: ShopKey) => {
+        const item = shop[itemKey];
+        dispatch(decrementByAmount(item.price))
+        dispatch(setItem({name: item.name as ItemNames}))
+    }
+
     return (
         <div className="container shop">
             <div className="header" id="shopHeader">
@@ -29,7 +46,7 @@ const GamePageShopComponent = () => {
                             </div>
                         </div>
                         <div className="productButton">
-                            <button onClick={() => dispatch(decrementByAmount(1000))}>Купить за 1000</button>
+                            <button onClick={() => handleBuy('BerryFirstLevel')}>Купить за 1000</button>
                         </div>
                     </div>
                     <div className="shopProduct">
@@ -43,7 +60,7 @@ const GamePageShopComponent = () => {
                             </div>
                         </div>
                         <div className="productButton">
-                            <button onClick={() => dispatch(decrementByAmount(5000))}>Купить за 5000</button>
+                            <button onClick={() => handleBuy('PokeballFirstLevel')}>Купить за 5000</button>
                         </div>
                     </div>
                     <div className="shopProduct">
@@ -57,7 +74,7 @@ const GamePageShopComponent = () => {
                             </div>
                         </div>
                         <div className="productButton">
-                            <button onClick={() => dispatch(decrementByAmount(10000))}>Купить за 10 000</button>
+                            <button onClick={() => handleBuy('PokeballSecondLevel')}>Купить за 10 000</button>
                         </div>
                     </div>
                 </div>

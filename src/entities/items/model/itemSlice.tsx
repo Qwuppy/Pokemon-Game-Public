@@ -64,6 +64,7 @@ export const itemSlice = createSlice({
                 height: props.height
             }
             state.items = [...state.items, newItem];
+            console.log(state.items);
         },
         renderItems: (state, action: PayloadAction<ItemPayloadWithArrayOption>) => {
             const payload = Array.isArray(action.payload)
@@ -89,6 +90,7 @@ export const itemSlice = createSlice({
                 toAdd.push(newItem);
             })
             state.items = [...state.items, ...toAdd];
+            console.log(state.items);
         }
     }
 });

@@ -76,7 +76,6 @@ export const pokemonSlice = createSlice({
             }));
 
             state.pokemons = newPokemons
-            console.log(state.pokemons);
 
         },
         changePokemonNickName: (

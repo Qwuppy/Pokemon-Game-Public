@@ -54,7 +54,6 @@ export const LoginForm = () => {
     const {create} = useCreatePokemonFunc(userName);
 
     const handleLogin = async (userName: string, password: string) => {
-
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
@@ -85,7 +84,8 @@ export const LoginForm = () => {
                             userName: userName,
                             token: response.access_token,
                             pokemons: null,
-                            balance: null
+                            balance: null,
+                            inventory: null
                         })
                         await create();
                         dispatch(setUser({
@@ -107,7 +107,8 @@ export const LoginForm = () => {
                         userName: userName,
                         token: response.access_token,
                         pokemons: null,
-                        balance: null
+                        balance: null,
+                        inventory: null
                     })
                     await create();
                     dispatch(setUser({
@@ -124,7 +125,8 @@ export const LoginForm = () => {
                 localStorage.setItem(userName, JSON.stringify({
                     token: response,
                     pokemons: null,
-                    balance: 0
+                    balance: 0,
+                    inventory: null
                 }))
 
                 await create();

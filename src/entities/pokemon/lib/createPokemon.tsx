@@ -24,7 +24,8 @@ const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
                     weight: 1,
                 }
             ],
-            balance: null
+            balance: null,
+            inventory: null
         })
     } else {
         const pokemonDataToSet = [...userLocalData.pokemons, ...[{
@@ -39,7 +40,8 @@ const setPokemonDataToLocalStorage = (userName: string, pokemonData: any) => {
             userName: userName,
             token: null,
             pokemons: pokemonDataToSet,
-            balance: null
+            balance: null,
+            inventory: null
         })
 
     }
@@ -68,8 +70,8 @@ export const useCreatePokemonFunc = (userName: string) => {
 
         if (response.isSuccess) {
             const pokemonData = {
-            name: response.data.forms[0].name,
-            imgUrl: response.data.sprites.front_default
+                name: response.data.forms[0].name,
+                imgUrl: response.data.sprites.front_default
             };
     
             setPokemonDataToLocalStorage(userName, pokemonData);

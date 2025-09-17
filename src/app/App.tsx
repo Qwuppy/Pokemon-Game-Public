@@ -1,6 +1,5 @@
 import { RouterProvider } from "react-router-dom"
 import router from "./routers/AppRouter"
-import { Providers } from "./providers/AppProviders"
 import { useEffect } from "react"
 import { setDataToLocalStorage } from "@/entities/localstorage/setLocalStorage"
 import { useSelector } from "react-redux"
@@ -13,6 +12,7 @@ function App() {
     const balance = useSelector((state: RootState) => state.counter.balance);
     const token = useSelector((state: RootState) => state.auth.token);
     const name = useSelector((state: RootState) => state.auth.name);
+    const inventory = useSelector((state: RootState) => state.items.items)
 
     useEffect(() => {
         const handleBeforeUnload = () => {
@@ -30,6 +30,9 @@ function App() {
                     pokemonLocalId: item.id!
                 })),
                 balance: balance,
+                inventory: inventory.map(item => ({
+                    name: item.name!
+                }))
             })
         }
 

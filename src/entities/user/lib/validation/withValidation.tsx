@@ -30,7 +30,8 @@ const AuthorizedGuard = ({ children }: AuthorizedGuardProps) => {
                         userName: stringName,
                         token: response.access_token,
                         pokemons: null,
-                        balance: null
+                        balance: null,
+                        inventory: null
                     })
 
                 } catch (error) {

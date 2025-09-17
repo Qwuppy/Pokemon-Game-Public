@@ -4,17 +4,7 @@ import { renderPokemons, type PokemonData } from "@/entities/pokemon/model/pokem
 import type { RootState } from "../store-types";
 import { setUser } from "@/entities/user/model/authSlice";
 import { getDataFromLocalStorage } from "@/entities/localstorage/getLocalstorage";
-
-
-const getPokemonDataByUserName = (userName: string | null) => {
-
-    if (!userName) return [];
-
-    const userData = getDataFromLocalStorage(userName);
-
-    return (userData.pokemons)
-
-}
+import { renderItems } from "@/entities/items/model/itemSlice";
 
 const listenerMiddleware = createListenerMiddleware<RootState>()
 
@@ -25,17 +15,22 @@ listenerMiddleware.startListening({
         await listener.delay(0);
 
         const { name: userName } = action.payload
-        console.log(userName);
-        const pokemonArray = getPokemonDataByUserName(userName);
+        const stringTypeUserName = userName as string
 
-        if (pokemonArray.length > 0) {
-            listener.dispatch(renderPokemons(pokemonArray.map((pokemon: PokemonData) => ({
+        const data = getDataFromLocalStorage(stringTypeUserName);
+
+        if (data.pokemons.length > 0) {
+            listener.dispatch(renderPokemons(data.pokemons.map((pokemon: PokemonData) => ({
                 name: pokemon.name,
                 nickName: pokemon.name,
                 imgUrl: pokemon.imgUrl,
                 weight: pokemon.weight,
             }))))
         }
+        if (data.inventory.length > 0) {
+            listener.dispatch(renderItems(data.inventory));
+        }
+
         listener.dispatch(setWeight(`${userName}`));
         listener.dispatch(setBalance(`${userName}`));
         listener.cancelActiveListeners();

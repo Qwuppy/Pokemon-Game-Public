@@ -8,7 +8,7 @@ export const getDataFromLocalStorage = (userName: string) => {
     return {
         pokemons: userData.pokemons,
         balance: userData.balance,
-        token: userData.token.access_token,
-        // inventory: userData.inventory
+        token: userData.token,
+        inventory: userData.inventory
     }
 }

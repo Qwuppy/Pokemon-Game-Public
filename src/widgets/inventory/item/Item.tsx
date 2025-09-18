@@ -1,11 +1,16 @@
-import type { ItemNames } from "@/entities/items/model/itemSlice"
-import BerryFirstLevel from '@shared/assets/berryFirstLevelInventory.svg?react';
-import PokeballFirstLevel from '@shared/assets/pokeballFirstLevelInventory.svg?react';
-import PokeballSecondLevel from '@shared/assets/pokeballSecondLevelInventory.svg?react';
 import type { FC } from "react";
 import './item.css'
 import { useDraggable } from "@dnd-kit/core";
 
+import type { ItemNames } from "@/entities/items/model/itemSlice"
+
+// svg import 
+import BerryFirstLevel from '@shared/assets/berryFirstLevelInventory.svg?react';
+import PokeballFirstLevel from '@shared/assets/pokeballFirstLevelInventory.svg?react';
+import PokeballSecondLevel from '@shared/assets/pokeballSecondLevelInventory.svg?react';
+
+
+// данные для каждого айтема
 const ItemData: Record<ItemNames, {
 
     img: FC<React.SVGProps<SVGSVGElement>>;
@@ -39,6 +44,7 @@ export const Item = (props: ItemProps) => {
         id: props.id
     })
 
+    // визуализация перемещения
     const style = {
         transform: transform
         ? `translate3d(${transform.x}px, ${transform.y}px, 0)` 

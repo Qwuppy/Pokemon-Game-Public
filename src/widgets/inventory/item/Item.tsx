@@ -1,5 +1,4 @@
 import type { FC } from "react";
-import './item.css'
 import { useDraggable } from "@dnd-kit/core";
 
 import type { ItemNames } from "@/entities/items/model/itemSlice"

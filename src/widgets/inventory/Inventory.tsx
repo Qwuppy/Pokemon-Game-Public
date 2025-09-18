@@ -2,8 +2,8 @@ import type { ItemNames } from "@/entities/items/model/itemSlice"
 import { DndContext, rectIntersection } from "@dnd-kit/core"
 import { useState } from "react"
 import './inventory.css'
-import { Cell } from "./cell/cell"
 import { Item } from "./item/Item"
+import { Cell } from "./cell/Cell"
 
 // типы данных предмета
 // !!требуется изменить локалсторедж, чтобы хранить положение (или нет, на уточнение)

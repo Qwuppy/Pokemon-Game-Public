@@ -4,7 +4,7 @@ import "@fontsource/inter";
 import { useAppSelector } from "@/app/hooks";
 import { selectAuth } from "@/entities/user/model/authSlice";
 import { useEffect } from "react";
-import GamePageInventoryComponent from "@/widgets/inventory(empty_now)/Inventory";
+import GamePageInventoryComponent from "@/widgets/inventory/Inventory";
 import GamePageOpenAndCloseContComponent from "@/widgets/accordion/Accordion";
 import GamePageShopComponent from "@/features/shop/Shop";
 import GamePageHeaderComponent from "@/widgets/gamePageHeader/gamePageHeader";

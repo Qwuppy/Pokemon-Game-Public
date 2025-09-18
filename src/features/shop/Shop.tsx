@@ -4,7 +4,6 @@ import { decrementByAmount } from "@/entities/balance/counterSlice";
 import BerryFirstLevel from '@shared/assets/berryFirstLevel.svg?react';
 import PokeballFirstLevel from '@shared/assets/pokeballFirstLevel.svg?react';
 import PokeballSecondLevel from '@shared/assets/pokeballFirstLevel.svg?react';
-import { setItem, type ItemNames } from "@/entities/items/model/itemSlice";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/app/store-types";
 import { useCreateItemFunc } from "@/entities/items/lib/createItem";

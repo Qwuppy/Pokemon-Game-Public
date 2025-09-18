@@ -1,0 +1,19 @@
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 12px;
+    justify-content: start;
+    align-content: start;
+}
+
+.inventory-cell {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(239, 239, 239, 1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}

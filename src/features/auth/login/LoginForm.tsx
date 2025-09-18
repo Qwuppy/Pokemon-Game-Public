@@ -54,6 +54,7 @@ export const LoginForm = () => {
     const {create} = useCreatePokemonFunc(userName);
 
     const handleLogin = async (userName: string, password: string) => {
+        // localStorage.clear();
         const response = await loginUser({ 
             companyName: `${userName}Company`,
             userName, 
